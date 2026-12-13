@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="دورة الشرح من الصفر لمادة النانو تكنولوجي (الميدتيرم + العملي) بالصور الحقيقية و5 دروس صوتية وفيديوهين شرح ومحاكاة تفاعلية للامتحان.">
+<meta property="og:title" content="دورة الشرح من الصفر - النانو تكنولوجي (ميدتيرم + عملي)">
+<meta property="og:description" content="25 صفحة حقيقية من الكتاب + 5 دروس صوتية باللهجة المصرية + فيديوهان + 30 سؤال MCQ + محاكي عملي تفاعلي.">
+<meta property="og:type" content="website">
+<title>دورة الشرح من الصفر - النانو تكنولوجي (ميدتيرم + عملي)</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #faf7f0; --card: #fffdf8; --ink: #18312f; --teal: #0e4641;
+  --red: #b83227; --gold: #c48a1a; --line: #ded8ca; --muted: #52645e;
+  --soft: #edf3ec; --warm: #f7ecd4;
+  --teal-btn: #0e4641; --teal-btn-hover: #175a52; --button-ink: #ffffff;
+  --progress-track: #deded4; --field-bg: #fffefa; --field-border: #a6aca2;
+  --warm-ink: #6d4405; --warm-border: #ac7720; --story-bg: #fffaf0;
+  --done-bg: #e0f0df; --retry-border: #bc6d31; --badge-bg: #f3eee2;
+  --high-bg: #f8e7c4; --midterm-bg: #dbeafe; --midterm-ink: #1e3a8a;
+  --practical-bg: #dcfce7; --practical-ink: #14532d;
+  --mastered-bg: #d7efda; --mastered-ink: #19522a; --review-bg: #f6e6d8; --review-ink: #713a19;
+  --trap-bg: #fcf0e9; --trap-border: #e9b8ac; --trap-ink: #932b23;
+  --glossary-bg: #f9f6ee; --slide-bg: #ece9e1;
+  --correct-bg: #dff0dc; --correct-border: #619067; --correct-ink: #143e21;
+  --wrong-bg: #fde6de; --wrong-border: #be6157; --wrong-ink: #82281f;
+  --zoom-bg: #10221f; --zoom-bar-bg: #1b3731; --zoom-ink: #ffffff;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: var(--ink); background: var(--paper);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1517; --card: #161f22; --ink: #e5ecea; --teal: #5fd1c2;
+  --red: #f0766c; --gold: #e5b24c; --line: #29363a; --muted: #9eb0ab;
+  --soft: #1c2c2b; --warm: #2c2415;
+  --heading-ink: var(--teal);
+  --teal-btn: #166b63; --teal-btn-hover: #1d847a;
+  --progress-track: var(--line); --field-bg: var(--card); --field-border: #627b76;
+  --warm-ink: #f4d186; --warm-border: var(--warm-ink); --story-bg: #1d1a14;
+  --done-bg: #1c3329; --retry-border: #d59a65; --badge-bg: var(--soft);
+  --high-bg: var(--warm); --midterm-bg: #172554; --midterm-ink: #93c5fd;
+  --practical-bg: #143326; --practical-ink: #86efac;
+  --mastered-bg: #20382c; --mastered-ink: #b2dfbe; --review-bg: #35271d; --review-ink: #f2be91;
+  --trap-bg: #2a1919; --trap-border: #6b312d; --trap-ink: #ff9a91;
+  --glossary-bg: var(--soft); --slide-bg: var(--card);
+  --correct-bg: var(--mastered-bg); --correct-border: #74a983; --correct-ink: var(--mastered-ink);
+  --wrong-bg: #39211f; --wrong-border: #c46b61; --wrong-ink: #ffb0a7;
+  --zoom-bg: var(--paper); --zoom-bar-bg: var(--card); --zoom-ink: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.68; }
+main, .wrap { max-width: 1580px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 46px); }
+main { padding-block: 26px 64px; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.38; color: var(--heading-ink, var(--ink)); }
+h1 { font-size: clamp(1.7rem, 3.6vw, 3.1rem); font-weight: 750; }
+h2 { font-size: clamp(1.2rem, 2vw, 1.65rem); }
+h3 { font-size: 1.08rem; }
+p + p { margin-top: .65rem; }
+ol, ul { margin-block: .6rem 0; padding-inline-start: 1.5rem; }
+li + li { margin-top: .32rem; }
+a { color: var(--teal); }
+code { background: var(--soft); color: var(--teal); padding: .08rem .35rem; border-radius: 5px; font-family: Consolas, "Segoe UI", monospace; font-size: .92em; direction: ltr; unicode-bidi: isolate; }
+button, input { font: inherit; }
+button {
+  cursor: pointer; color: var(--teal); background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: .42rem .75rem; min-height: 42px; text-align: start;
+}
+button:hover:not(:disabled) { border-color: var(--teal); background: var(--soft); }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+button.primary, button[aria-pressed="true"] { color: var(--button-ink); background: var(--teal-btn); border-color: var(--teal-btn); }
+button.primary:hover:not(:disabled), button[aria-pressed="true"]:hover:not(:disabled) { color: var(--button-ink); background: var(--teal-btn-hover); }
+button[aria-current="true"] { border-color: var(--teal); background: var(--soft); font-weight: 650; }
+.en { unicode-bidi: isolate; font-family: "Segoe UI", Tahoma, sans-serif; }
+[hidden] { display: none !important; }
+.masthead { padding-block: 22px 25px; border-top: 5px solid var(--teal); border-bottom: 1px solid var(--line); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .42fr); gap: 24px; align-items: end; }
+.byline { font-weight: 700; color: var(--teal); margin-bottom: .3rem; }
+.subtitle { color: var(--muted); margin-top: .45rem; }
+.progress-panel { border-inline-start: 1px solid var(--line); padding-inline-start: 1.1rem; }
+.progress-panel strong { display: block; font-size: 1.05rem; }
+.progress-panel p { color: var(--muted); font-size: .85rem; margin-top: .25rem; }
+progress { display: block; width: 100%; height: .6rem; accent-color: var(--teal); margin-top: .5rem; border: 0; border-radius: 99px; background: var(--progress-track); }
+progress::-webkit-progress-bar { background: var(--progress-track); border-radius: 99px; }
+progress::-webkit-progress-value { background: var(--teal); border-radius: 99px; }
+progress::-moz-progress-bar { background: var(--teal); border-radius: 99px; }
+.top-actions, .controls, .filters, .slide-nav, .media-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.top-actions { margin-top: .7rem; }
+.top-actions button { font-size: .82rem; min-height: 36px; }
+.notice { margin-top: .35rem; font-size: .84rem; }
+.nav-band { border-bottom: 1px solid var(--line); background: var(--card); }
+.tabs { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+.tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: .75rem .3rem; }
+.tabs button[aria-selected="true"] { color: var(--teal); border-bottom-color: var(--gold); font-weight: 750; background: transparent; }
+.layout { display: grid; grid-template-columns: minmax(225px, 17.5rem) minmax(0, 1fr); gap: clamp(1rem, 2.2vw, 2rem); align-items: start; }
+.sidebar, .card, .story, .lesson-audio, .visual, .teaching { background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.sidebar, .card, .story, .lesson-audio, .teaching { padding: clamp(.9rem, 2vw, 1.35rem); }
+.sidebar h2, .finder h2 { margin-bottom: .7rem; }
+.unit-buttons { display: grid; gap: .5rem; }
+.unit-buttons button { width: 100%; line-height: 1.48; }
+.unit-buttons strong, .unit-buttons small { display: block; }
+.unit-buttons small { color: var(--muted); margin-top: .2rem; }
+.unit-buttons progress { margin-top: .35rem; height: .35rem; }
+.mobile-units { display: none; }
+.finder label, .search-label { display: block; font-weight: 650; margin-bottom: .35rem; }
+input[type="search"], select { font: inherit; width: 100%; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; background: var(--field-bg); color: var(--ink); padding: .38rem .7rem; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.finder { padding-bottom: .95rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.finder-meta { font-size: .85rem; color: var(--muted); margin-block: .25rem .5rem; }
+.filters { margin-block: .6rem; }
+.fast[aria-pressed="false"] { border-color: var(--warm-border); background: var(--warm); color: var(--warm-ink); }
+.slide-list { display: flex; flex-wrap: wrap; gap: .38rem; max-height: 10rem; overflow: auto; padding: 4px; }
+.slide-list button { font-variant-numeric: tabular-nums; min-height: 38px; padding: .22rem .6rem; text-align: center; font-size: .88rem; }
+.slide-list.searching { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); max-height: 15rem; }
+.slide-list.searching button { text-align: start; }
+.slide-list .done { background: var(--done-bg); }
+.slide-list .retry { border-color: var(--retry-border); }
+.story { border-inline-start: 4px solid var(--gold); background: var(--story-bg); }
+.story-head { display: flex; gap: .55rem; flex-wrap: wrap; align-items: baseline; }
+.unit-chip, .muted { color: var(--muted); }
+.lesson-audio { margin-top: .6rem; }
+.lesson-audio h3 { margin-bottom: .45rem; }
+.audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+audio { max-width: 100%; width: 22rem; height: 42px; }
+video { display: block; width: 100%; max-height: 520px; border-radius: 10px; background: #000; margin-top: .65rem; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 1rem; margin-top: .75rem; }
+.media-buttons button { min-height: 36px; font-size: .86rem; }
+.audio-status { font-size: .87rem; color: var(--muted); margin-top: .35rem; }
+.slide-nav { justify-content: space-between; margin-block: 1rem .6rem; }
+.board { display: grid; grid-template-areas: "teaching visual"; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: .9rem; align-items: start; }
+.visual { grid-area: visual; overflow: hidden; }
+.teaching { grid-area: teaching; overflow-wrap: anywhere; }
+.visual-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .4rem; padding: .55rem .65rem; }
+.badge { display: inline-block; border-radius: 6px; padding: .15rem .48rem; background: var(--badge-bg); color: var(--ink); font-size: .83rem; font-weight: 650; }
+.badge + .badge { margin-inline-start: .3rem; }
+.badge.high { background: var(--high-bg); color: var(--warm-ink); }
+.badge.midterm { background: var(--midterm-bg); color: var(--midterm-ink); }
+.badge.practical { background: var(--practical-bg); color: var(--practical-ink); }
+.badge.mastered { background: var(--mastered-bg); color: var(--mastered-ink); }
+.badge.to-review { background: var(--review-bg); color: var(--review-ink); }
+.slide-image { display: block; width: 100%; height: auto; background: var(--slide-bg); }
+:root[data-theme="dark"] .slide-image { filter: brightness(0.93) contrast(1.03); transition: filter .15s; }
+:root[data-theme="dark"] .slide-image:hover, :root[data-theme="dark"] #zoom-photo { filter: none; }
+.photo-button { border: 0; padding: 0; display: block; width: 100%; border-radius: 0; background: transparent; }
+.photo-button:focus-visible { outline-offset: -4px; }
+.teaching h2 { margin-bottom: .55rem; }
+.teaching h3 { margin-block: .85rem .4rem; }
+.intro { font-size: 1.01rem; font-weight: 650; }
+.labels-box { margin-top: .85rem; border: 1px dashed var(--teal); border-radius: 8px; padding: .75rem; background: var(--soft); }
+.labels-box ul { margin-top: .5rem; direction: ltr; text-align: left; font-family: "Segoe UI", Tahoma, sans-serif; font-size: .93rem; }
+.trap { margin-top: .9rem; border: 1px solid var(--trap-border); border-inline-start: 4px solid var(--red); border-radius: 8px; padding: .72rem; background: var(--trap-bg); }
+.trap h3 { color: var(--trap-ink); margin-top: 0; }
+.mastery { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 1.1rem; }
+.gloss-grid, .formula-grid, .format-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: .65rem; margin-top: .7rem; }
+.glossary-item { padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--glossary-bg); overflow-wrap: anywhere; }
+.glossary-item h3 { margin: 0 0 .25rem; color: var(--teal); }
+.glossary-item .controls { margin-top: .5rem; justify-content: space-between; }
+.question { margin-top: .55rem; border: 1px solid var(--line); border-radius: 8px; padding: .7rem; }
+.question button { margin-top: .45rem; font-size: .85rem; }
+.answer, .feedback { border-inline-start: 3px solid var(--teal); padding: .5rem .7rem; margin-top: .55rem; background: var(--soft); border-radius: 0 6px 6px 0; }
+.pane-heading { margin-bottom: .85rem; max-width: 82ch; }
+.pane-heading p { margin-top: .35rem; color: var(--muted); }
+.content-panel { max-width: 1220px; margin-inline: auto; }
+.content-panel section + section { margin-top: 1rem; }
+.content-panel .card + .card { margin-top: .7rem; }
+.format-grid div, .formula-grid div { border: 1px solid var(--line); background: var(--card); padding: .75rem; border-radius: 8px; }
+.format-grid div { border-top: 3px solid var(--gold); font-weight: 700; text-align: center; }
+.table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: .65rem; }
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .94rem; text-align: start; }
+th, td { text-align: start; vertical-align: top; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+th { background: var(--soft); color: var(--teal); }
+tr:last-child td { border-bottom: 0; }
+.scorebar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-block: .6rem; }
+.scorebar output { background: var(--soft); color: var(--teal); padding: .18rem .65rem; border-radius: .4rem; font-weight: 750; }
+.mode label { display: inline-flex; align-items: center; gap: .28rem; margin-inline-end: .65rem; }
+.mcq-list { display: grid; gap: .65rem; margin-top: .75rem; }
+.mcq-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: .38rem; margin-top: .55rem; }
+.mcq-options button { direction: ltr; text-align: left; }
+.mcq-options button:disabled { opacity: .77; }
+.mcq-options button.right { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-ink); opacity: 1; }
+.mcq-options button.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-ink); opacity: 1; }
+.feedback.wrong { border-color: var(--red); background: var(--trap-bg); }
+.mock-slide { max-width: 1050px; margin-inline: auto; }
+.mock-slide figure { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: .55rem; }
+dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; color: var(--zoom-ink); background: var(--zoom-bg); margin: 0; }
+dialog::backdrop { background: var(--zoom-bg); }
+dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.zoom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .6rem 1rem; background: var(--zoom-bar-bg); }
+.zoom-bar strong { margin-inline-end: auto; }
+.zoom-stage { overflow: auto; direction: ltr; padding: 1rem; }
+.zoom-stage img { display: block; width: var(--zoom, 100%); height: auto; margin-inline: auto; }
+.zoom-stage:not(.magnified) { display: grid; place-items: center; }
+.zoom-stage:not(.magnified) img { width: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+@media (max-width: 1150px) {
+  .layout { grid-template-columns: minmax(185px, 13.8rem) minmax(0, 1fr); }
+  .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+@media (max-width: 930px) {
+  .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: "visual" "teaching"; }
+}
+@media (max-width: 700px) {
+  main { padding-top: 16px; }
+  .layout, .hero { grid-template-columns: minmax(0, 1fr); }
+  .progress-panel { border-inline-start: 0; border-top: 1px solid var(--line); padding: .65rem 0 0; }
+  .masthead { padding-block: 14px 16px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .5rem; }
+  .tabs button { font-size: .84rem; padding: .5rem .1rem; }
+  .unit-buttons { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+  .sidebar { order: 1; }
+  .mobile-units { display: block; margin-bottom: .6rem; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap hero">
+    <div>
+      <p class="byline">النانو تكنولوجي — طب بيطري · د. الشيماء الفقي · امتحان الثلاثاء (الميدتيرم + العملي)</p>
+      <h1>دورة الشرح من الصفر — النانو</h1>
+      <p class="subtitle">اسمع الشرح الصوتي باللهجة المصرية، بصّ على صفحات الكتاب الحقيقية، اخفِ البيانات واختبر نفسك، واقفل امتحان الميدتيرم والعملي.</p>
+    </div>
+    <div class="progress-panel">
+      <strong id="overall-count" aria-live="polite">تم فهم 0 من 25 صفحة</strong>
+      <progress id="overall-bar" value="0" max="25" aria-label="التقدم الكلي"></progress>
+      <p id="high-count">0 من 24 صفحة مهمة جداً</p>
+      <div class="top-actions">
+        <button id="theme-toggle" type="button" aria-pressed="true">☀️ الوضع الفاتح</button>
+        <button id="export" type="button">حفظ التقدم <bdi dir="ltr" class="en">(Export JSON)</bdi></button>
+        <button id="import" type="button">استعادة التقدم <bdi dir="ltr" class="en">(Import JSON)</bdi></button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="status" class="notice" role="status" hidden></p>
+    </div>
+  </div>
+</header>
+<div class="nav-band">
+  <nav class="wrap tabs" role="tablist" aria-label="أقسام الدورة">
+    <button type="button" role="tab" id="tab-study" data-tab="study" aria-selected="true" aria-controls="study">📚 الوحدات الخمس (شرح من الصفر)</button>
+    <button type="button" role="tab" id="tab-map" data-tab="map" aria-selected="false" aria-controls="map" tabindex="-1">🎬 فيديوهات الشرح وخريطة الامتحان</button>
+    <button type="button" role="tab" id="tab-exam" data-tab="exam" aria-selected="false" aria-controls="exam" tabindex="-1">🎯 محاكي الميدتيرم والعملي (تفاعلي)</button>
+    <button type="button" role="tab" id="tab-glossary" data-tab="glossary" aria-selected="false" aria-controls="glossary" tabindex="-1">🔤 قاموس مصطلحات النانو</button>
+  </nav>
+</div>
+<main>
+  <noscript><p class="card">فعّل جافاسكريبت في المتصفح لعرض الشرائح والاختبارات.</p></noscript>
+  <section id="study" role="tabpanel" aria-labelledby="tab-study">
+    <div class="layout">
+      <aside class="sidebar" aria-label="الوحدات الخمس">
+        <h2>الوحدات الخمس</h2>
+        <div id="unit-buttons" class="unit-buttons"></div>
+      </aside>
+      <div>
+        <div class="finder">
+          <div class="mobile-units"><label for="mobile-unit">اختار الوحدة</label><select id="mobile-unit"></select></div>
+          <label for="slide-search">ابحث في صفحات الميدتيرم والعملي بالعربي أو الإنجليزي</label>
+          <input id="slide-search" type="search" dir="auto" placeholder="مثال: STM أو Lycurgus أو Band gap أو اللوتس" autocomplete="off">
+          <div class="filters" aria-label="فلترة الصفحات">
+            <button type="button" data-filter="all" aria-pressed="true">الكل (25 صفحة)</button>
+            <button type="button" data-filter="midterm" aria-pressed="false">📘 الميدتيرم فقط (4)</button>
+            <button type="button" data-filter="practical" aria-pressed="false">🔬 العملي فقط (21)</button>
+            <button type="button" data-filter="high" class="fast" aria-pressed="false">🎯 المهم جداً (24)</button>
+            <button type="button" data-filter="retry" aria-pressed="false">محتاج أراجعها تاني ↺</button>
+          </div>
+          <p id="finder-status" class="finder-meta" aria-live="polite"></p>
+          <div id="slide-list" class="slide-list" aria-label="اختيار الصفحة"></div>
+        </div>
+        <div id="study-empty" class="card" hidden></div>
+        <div id="study-detail">
+
+    <section class="unit-opening" data-opening="1" aria-labelledby="story-1">
+      <div class="story">
+        <div class="story-head"><h2 id="story-1">خريطة الفهم قبل ما تبدأ</h2><span class="unit-chip">الوحدة 1 · شرح من الصفر</span></div>
+        <p><strong>المقدمة والمقياس وأبعاد النانو (Ch 1)</strong></p>
+        <ul><li>ابدأ بصفحة 1 ميدتيرم لتثبّت الفرق بين ثلاث كلمات بتتكرر في الامتحان: Nanoscience (العلم) و Nanotechnology (معالجة الذرات لإنتاج مواد) و Nanotechnologies (التصميم والفحص والإنتاج والتطبيق).</li><li>احفظ القاعدة الذهبية: مقياس النانو من 1 إلى 100 نانومتر، والمادة النانوية يكفي يكون لها بُعد واحد على الأقل أقل من 100 nm (3D أو 2D أو 1D).</li><li>مثال القمح والدقيق والذهب بيلخّص الفكرة كلها: نفس المادة لما تصغّرها للنانو تتغير خواصها تماماً (الذهب الخامل الأصفر يتغير لونه ويستهدف الأورام).</li><li>في العملي (ص1–3): احفظ 1 nm = 3.5 gold atoms، وجدول الأبعاد، وسُلّم الأحجام من الماء (0.1 nm) حتى كرة التنس (100 مليون nm)، والأرقام في ص2، ورسمتي العلوم الأفقية والقطاعات الصناعية ودرجات ورقة اللوتس Macro/Micro/Nano.</li></ul>
+      </div>
+      <section class="lesson-audio" aria-labelledby="audio-heading-1">
+        <h3 id="audio-heading-1">🎧 الشرح الصوتي المتعمّق للوحدة 1 (11:55 — NotebookLM بالمصري)</h3>
+        <div class="audio-row">
+          <audio controls preload="metadata" src="audio/unit_01.mp3" aria-label="الشرح الصوتي للوحدة 1"></audio>
+          <div class="media-buttons" aria-label="سرعة التشغيل والتقديم والتأخير">
+            <button type="button" data-rate="0.75" aria-pressed="false"><bdi dir="ltr" class="en">0.75×</bdi></button>
+            <button type="button" data-rate="1" aria-pressed="true"><bdi dir="ltr" class="en">1×</bdi></button>
+            <button type="button" data-rate="1.25" aria-pressed="false"><bdi dir="ltr" class="en">1.25×</bdi></button>
+            <button type="button" data-rate="1.5" aria-pressed="false"><bdi dir="ltr" class="en">1.5×</bdi></button>
+            <button type="button" data-seek="-10">⏪ <bdi dir="ltr" class="en">-10</bdi> ث</button>
+            <button type="button" data-seek="10">⏩ <bdi dir="ltr" class="en">+10</bdi> ث</button>
+          </div>
+        </div>
+        <p class="audio-status" role="status">الدرس الصوتي جاهز — شغّله وتابع الصور والشرح تحته خطوة بخطوة.</p>
+      </section>
+    </section>
+
+    <section class="unit-opening" data-opening="2" aria-labelledby="story-2" hidden>
+      <div class="story">
+        <div class="story-head"><h2 id="story-2">خريطة الفهم قبل ما تبدأ</h2><span class="unit-chip">الوحدة 2 · شرح من الصفر</span></div>
+        <p><strong>المواد النانوية الطبيعية وأسئلة Explain (Ch 2)</strong></p>
+        <ul><li>الوحدة دي كنز أسئلة علل (Explain) ورسومات العملي (ص4–9): مواد نانوية ربنا خلقها في الطبيعة بدون تدخل الإنسان.</li><li>ابدأ بالبراكين (انتشار العناصر السامة عالمياً) ثم الطين (Silica layers + Cations ← Clay swelling) ثم المحاليل الغروية (True < 1 nm / Colloid 1–100 nm / Suspension > 100 nm) وتشتت الضوء في الدم واللبن.</li><li>قارن بين الكيراتين (غني بالـ cysteine وروابط disulphide: 14% في الشعر وأعلى في الأظافر والمخالب للصلابة) والكولاجين (غني بالـ glycine وحلزون ثلاثي للمرونة).</li><li>ثبّت تركيب حرير العنكبوت (أقوى 5 مرات من الصلب، بروتين fibroin)، والعظم (تدرج 5mm→5nm، والترتيب المتزحزح 67 nm للـ calcium-phosphate وليه عظم كبار السن أسهل كسراً).</li><li>اختم بثلاثي الإبهار في الصور: الأوبال وفراشة Morpho rhetenor (Iridescence: scales→photonic crystal→setae)، وأوراق اللوتس (super-hydrophobic والتنظيف الذاتي)، وأقدام البرص (scansors→setae→spatulae).</li></ul>
+      </div>
+      <section class="lesson-audio" aria-labelledby="audio-heading-2">
+        <h3 id="audio-heading-2">🎧 الشرح الصوتي المتعمّق للوحدة 2 (12:27 — NotebookLM بالمصري)</h3>
+        <div class="audio-row">
+          <audio controls preload="metadata" src="audio/unit_02.mp3" aria-label="الشرح الصوتي للوحدة 2"></audio>
+          <div class="media-buttons" aria-label="سرعة التشغيل والتقديم والتأخير">
+            <button type="button" data-rate="0.75" aria-pressed="false"><bdi dir="ltr" class="en">0.75×</bdi></button>
+            <button type="button" data-rate="1" aria-pressed="true"><bdi dir="ltr" class="en">1×</bdi></button>
+            <button type="button" data-rate="1.25" aria-pressed="false"><bdi dir="ltr" class="en">1.25×</bdi></button>
+            <button type="button" data-rate="1.5" aria-pressed="false"><bdi dir="ltr" class="en">1.5×</bdi></button>
+            <button type="button" data-seek="-10">⏪ <bdi dir="ltr" class="en">-10</bdi> ث</button>
+            <button type="button" data-seek="10">⏩ <bdi dir="ltr" class="en">+10</bdi> ث</button>
+          </div>
+        </div>
+        <p class="audio-status" role="status">الدرس الصوتي جاهز — شغّله وتابع الصور والشرح تحته خطوة بخطوة.</p>
+      </section>
+    </section>
+
+    <section class="unit-opening" data-opening="3" aria-labelledby="story-3" hidden>
+      <div class="story">
+        <div class="story-head"><h2 id="story-3">خريطة الفهم قبل ما تبدأ</h2><span class="unit-chip">الوحدة 3 · شرح من الصفر</span></div>
+        <p><strong>تاريخ النانو وتصغير الإلكترونيات (Ch 3)</strong></p>
+        <ul><li>هنا ننتقل للمواد النانوية المصنّعة بقصد (Intentionally-made): تبدأ الفكرة بمقولة Richard Feynman (1959) وتتحقق عملياً باختراع STM و AFM على يد Binnig (نوبل 1986).</li><li>في الزجاج الملون والخزف (عملي ص10–12): احفظ كأس الملك Lycurgus cup (أخضر من الخارج، أحمر ياقوتي والملك بنفسجي من الداخل، نسب 66.2% فضة + 31.2% ذهب + 2.6% نحاس)، وPurple of Cassius (ذهب + tin dioxide)، وFamille rose (20–60 nm)، وزجاجات فاراداي (5, 50, 100, 200 nm).</li><li>في الإلكترونيات (ص12): احفظ تواريخ الترانزستور (1947 ← 1965: 30 ← 1971: 2000 ← اليوم: 50 Billion في شريحة 2 nm) وانتبه أن 50 million في الكتاب خطأ مطبعي نبّهت الدكتورة لتصحيحه!</li><li>احفظ 4 تعريفات أساسية من ميدتيرم ص2: Mie theory، وGMR effect (1988)، وAnodizing (طبقة أوكسيد واقية على الألومنيوم)، وFullerenes C60 (Geodesic dome & Football) + Liquid crystals (الحالة الرابعة للمادة، درجتي انصهار الكوليسترول 145.5°C و 178.5°C، شاشات الموبايل).</li></ul>
+      </div>
+      <section class="lesson-audio" aria-labelledby="audio-heading-3">
+        <h3 id="audio-heading-3">🎧 الشرح الصوتي المتعمّق للوحدة 3 (13:01 — NotebookLM بالمصري)</h3>
+        <div class="audio-row">
+          <audio controls preload="metadata" src="audio/unit_03.mp3" aria-label="الشرح الصوتي للوحدة 3"></audio>
+          <div class="media-buttons" aria-label="سرعة التشغيل والتقديم والتأخير">
+            <button type="button" data-rate="0.75" aria-pressed="false"><bdi dir="ltr" class="en">0.75×</bdi></button>
+            <button type="button" data-rate="1" aria-pressed="true"><bdi dir="ltr" class="en">1×</bdi></button>
+            <button type="button" data-rate="1.25" aria-pressed="false"><bdi dir="ltr" class="en">1.25×</bdi></button>
+            <button type="button" data-rate="1.5" aria-pressed="false"><bdi dir="ltr" class="en">1.5×</bdi></button>
+            <button type="button" data-seek="-10">⏪ <bdi dir="ltr" class="en">-10</bdi> ث</button>
+            <button type="button" data-seek="10">⏩ <bdi dir="ltr" class="en">+10</bdi> ث</button>
+          </div>
+        </div>
+        <p class="audio-status" role="status">الدرس الصوتي جاهز — شغّله وتابع الصور والشرح تحته خطوة بخطوة.</p>
+      </section>
+    </section>
+
+    <section class="unit-opening" data-opening="4" aria-labelledby="story-4" hidden>
+      <div class="story">
+        <div class="story-head"><h2 id="story-4">خريطة الفهم قبل ما تبدأ</h2><span class="unit-chip">الوحدة 4 · شرح من الصفر</span></div>
+        <p><strong>التأثيرات النانوية الأساسية والخواص (Ch 4)</strong></p>
+        <ul><li>دي أطول وأغنى وحدة في الميدتيرم (ص3–4) والعملي (ص14–18): بتفسّر ليه المادة بتتغير لما تنزل للنانو فيزيائياً وكيميائياً.</li><li>الفيزياء: فرّق بين Classical physics (صعود التل بطاقة أعلى من الحاجز) وQuantum physics / Tunneling (اختراق الحاجز مباشرة كما في STM).</li><li>الكيمياء (سؤال Classify المضمون): Intramolecular (روابط داخلية كيميائية: Ionic & Covalent) مقابل Intermolecular (روابط بينية فيزيائية تعطي الشكل الثلاثي: Ion-ion, Van der Waals, Hydrogen, Hydrophobic).</li><li>السطح والطاقة (عملي ص15–17): تقسيم المكعب يثبّت الحجم ويضاعف مساحة السطح؛ الشكل يغير المساحة (Wires h>>d vs Disks h<<d)؛ وتجمع المكعبين A+B (Agglomeration) يخفض الطاقة من 12γ إلى 10γ ولذلك نضيف Surfactant!</li><li>الحفز والكشف والكهرباء (ص16–18): Nano-catalyst (Pt و nanogold) و Detection (locks & keys)، ومخطط فجوة الطاقة Band gap (Insulator كبيرة / Semiconductor قليلة / Conductor متداخلة)، والذهب Macro أصفر vs Nano 15 nm أحمر.</li></ul>
+      </div>
+      <section class="lesson-audio" aria-labelledby="audio-heading-4">
+        <h3 id="audio-heading-4">🎧 الشرح الصوتي المتعمّق للوحدة 4 (12:38 — NotebookLM بالمصري)</h3>
+        <div class="audio-row">
+          <audio controls preload="metadata" src="audio/unit_04.mp3" aria-label="الشرح الصوتي للوحدة 4"></audio>
+          <div class="media-buttons" aria-label="سرعة التشغيل والتقديم والتأخير">
+            <button type="button" data-rate="0.75" aria-pressed="false"><bdi dir="ltr" class="en">0.75×</bdi></button>
+            <button type="button" data-rate="1" aria-pressed="true"><bdi dir="ltr" class="en">1×</bdi></button>
+            <button type="button" data-rate="1.25" aria-pressed="false"><bdi dir="ltr" class="en">1.25×</bdi></button>
+            <button type="button" data-rate="1.5" aria-pressed="false"><bdi dir="ltr" class="en">1.5×</bdi></button>
+            <button type="button" data-seek="-10">⏪ <bdi dir="ltr" class="en">-10</bdi> ث</button>
+            <button type="button" data-seek="10">⏩ <bdi dir="ltr" class="en">+10</bdi> ث</button>
+          </div>
+        </div>
+        <p class="audio-status" role="status">الدرس الصوتي جاهز — شغّله وتابع الصور والشرح تحته خطوة بخطوة.</p>
+      </section>
+    </section>
+
+    <section class="unit-opening" data-opening="5" aria-labelledby="story-5" hidden>
+      <div class="story">
+        <div class="story-head"><h2 id="story-5">خريطة الفهم قبل ما تبدأ</h2><span class="unit-chip">الوحدة 5 · شرح من الصفر</span></div>
+        <p><strong>طرق الفحص STM و AFM والتصنيع (Ch 5–6)</strong></p>
+        <ul><li>آخر 3 صفحات في كتاب العملي (ص19–21) من أهم صور الامتحان وأقوى سؤال مقارنة (Compare STM vs AFM).</li><li>افهم أولاً حدود الميكروسكوبات القديمة: Optical (ضوء مرئي حتى 2000×) و Electron SEM/TEM (أشعة كهرومغناطيسية حتى 2 مليون×) لا تصل للتصوير الذري الفردي.</li><li>ميكروسكوب STM (ص19–20): إبرة Tungsten رفيعة (3 mm) تبعد أقل من 0.1 nm بدون ملامسة (تشبيه برج إيفل 300 m على بُعد 0.01 mm)، تقيس Tunneling current (nanoampere) في vacuum، وترسم Signal trace (يرتفع فوق الذرة وينخفض بين الذرتين). يشترط عينة conducting أو semiconducting (أو طلاء العازل بذهب).</li><li>ميكروسكوب AFM (ص21): يحل عيب STM لأنه يقيس القوى (attractive/repulsive) لا التيار؛ يناسب العينات العازلة والحيوية (DNA وبروتين) في الهواء أو السائل، ويقدر يكتب/يختم بالنانو! احفظ الـ 5 بيانات على رسمته بدقة.</li><li>اختم بطريقتي التصنيع (Fabrication): Top-down (تكسير/طحن من الكبير للصغير) و Bottom-up (بناء ذرة بذرة من الصغير للكبير) مع اشتراط Clean room خالية من الغبار.</li></ul>
+      </div>
+      <section class="lesson-audio" aria-labelledby="audio-heading-5">
+        <h3 id="audio-heading-5">🎧 الشرح الصوتي المتعمّق للوحدة 5 (11:01 — NotebookLM بالمصري)</h3>
+        <div class="audio-row">
+          <audio controls preload="metadata" src="audio/unit_05.mp3" aria-label="الشرح الصوتي للوحدة 5"></audio>
+          <div class="media-buttons" aria-label="سرعة التشغيل والتقديم والتأخير">
+            <button type="button" data-rate="0.75" aria-pressed="false"><bdi dir="ltr" class="en">0.75×</bdi></button>
+            <button type="button" data-rate="1" aria-pressed="true"><bdi dir="ltr" class="en">1×</bdi></button>
+            <button type="button" data-rate="1.25" aria-pressed="false"><bdi dir="ltr" class="en">1.25×</bdi></button>
+            <button type="button" data-rate="1.5" aria-pressed="false"><bdi dir="ltr" class="en">1.5×</bdi></button>
+            <button type="button" data-seek="-10">⏪ <bdi dir="ltr" class="en">-10</bdi> ث</button>
+            <button type="button" data-seek="10">⏩ <bdi dir="ltr" class="en">+10</bdi> ث</button>
+          </div>
+        </div>
+        <p class="audio-status" role="status">الدرس الصوتي جاهز — شغّله وتابع الصور والشرح تحته خطوة بخطوة.</p>
+      </section>
+    </section>
+          <nav class="slide-nav" aria-label="التنقل بين الصفحات">
+            <button type="button" id="previous">← الصفحة السابقة</button>
+            <button type="button" id="next">الصفحة التالية →</button>
+          </nav>
+          <div id="board" class="board"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="map" class="content-panel" role="tabpanel" aria-labelledby="tab-map" hidden></section>
+  <section id="exam" class="content-panel" role="tabpanel" aria-labelledby="tab-exam" hidden></section>
+  <section id="glossary" class="content-panel" role="tabpanel" aria-labelledby="tab-glossary" hidden>
+    <header class="pane-heading">
+      <h2>قاموس مصطلحات النانو تكنولوجي الشامل</h2>
+      <p>اكتب المصطلح الإنجليزي أو معناه بالعربي، واضغط لفتح الصفحة التي ظهر فيها مباشرة.</p>
+    </header>
+    <label for="term-search" class="search-label">ابحث في القاموس</label>
+    <input id="term-search" type="search" dir="auto" autocomplete="off" placeholder="مثال: Tunneling أو Agglomeration أو AFM">
+    <p id="term-count" class="finder-meta" aria-live="polite"></p>
+    <div id="glossary-list" class="gloss-grid"></div>
+  </section>
+</main>
+<dialog id="lightbox" aria-labelledby="zoom-title">
+  <div class="zoom-bar">
+    <strong id="zoom-title">تكبير الصفحة</strong>
+    <button type="button" data-zoom="1" aria-pressed="true"><bdi dir="ltr" class="en">1×</bdi></button>
+    <button type="button" data-zoom="1.5" aria-pressed="false"><bdi dir="ltr" class="en">1.5×</bdi></button>
+    <button type="button" data-zoom="2" aria-pressed="false"><bdi dir="ltr" class="en">2×</bdi></button>
+    <button type="button" id="close-zoom">إغلاق ✕</button>
+  </div>
+  <div id="zoom-stage" class="zoom-stage" tabindex="0" aria-label="الصورة المكبّرة"><img id="zoom-photo" alt=""></div>
+</dialog>
+<script type="application/json" id="course-data">{"units": [{"num": 1, "title": "المقدمة والمقياس وأبعاد النانو (Ch 1)", "first": 1, "last": 4, "audio": "audio/unit_01.mp3", "duration": "11:55", "story": ["ابدأ بصفحة 1 ميدتيرم لتثبّت الفرق بين ثلاث كلمات بتتكرر في الامتحان: Nanoscience (العلم) و Nanotechnology (معالجة الذرات لإنتاج مواد) و Nanotechnologies (التصميم والفحص والإنتاج والتطبيق).", "احفظ القاعدة الذهبية: مقياس النانو من 1 إلى 100 نانومتر، والمادة النانوية يكفي يكون لها بُعد واحد على الأقل أقل من 100 nm (3D أو 2D أو 1D).", "مثال القمح والدقيق والذهب بيلخّص الفكرة كلها: نفس المادة لما تصغّرها للنانو تتغير خواصها تماماً (الذهب الخامل الأصفر يتغير لونه ويستهدف الأورام).", "في العملي (ص1–3): احفظ 1 nm = 3.5 gold atoms، وجدول الأبعاد، وسُلّم الأحجام من الماء (0.1 nm) حتى كرة التنس (100 مليون nm)، والأرقام في ص2، ورسمتي العلوم الأفقية والقطاعات الصناعية ودرجات ورقة اللوتس Macro/Micro/Nano."], "high": 3}, {"num": 2, "title": "المواد النانوية الطبيعية وأسئلة Explain (Ch 2)", "first": 5, "last": 10, "audio": "audio/unit_02.mp3", "duration": "12:27", "story": ["الوحدة دي كنز أسئلة علل (Explain) ورسومات العملي (ص4–9): مواد نانوية ربنا خلقها في الطبيعة بدون تدخل الإنسان.", "ابدأ بالبراكين (انتشار العناصر السامة عالمياً) ثم الطين (Silica layers + Cations ← Clay swelling) ثم المحاليل الغروية (True < 1 nm / Colloid 1–100 nm / Suspension > 100 nm) وتشتت الضوء في الدم واللبن.", "قارن بين الكيراتين (غني بالـ cysteine وروابط disulphide: 14% في الشعر وأعلى في الأظافر والمخالب للصلابة) والكولاجين (غني بالـ glycine وحلزون ثلاثي للمرونة).", "ثبّت تركيب حرير العنكبوت (أقوى 5 مرات من الصلب، بروتين fibroin)، والعظم (تدرج 5mm→5nm، والترتيب المتزحزح 67 nm للـ calcium-phosphate وليه عظم كبار السن أسهل كسراً).", "اختم بثلاثي الإبهار في الصور: الأوبال وفراشة Morpho rhetenor (Iridescence: scales→photonic crystal→setae)، وأوراق اللوتس (super-hydrophobic والتنظيف الذاتي)، وأقدام البرص (scansors→setae→spatulae)."], "high": 6}, {"num": 3, "title": "تاريخ النانو وتصغير الإلكترونيات (Ch 3)", "first": 11, "last": 15, "audio": "audio/unit_03.mp3", "duration": "13:01", "story": ["هنا ننتقل للمواد النانوية المصنّعة بقصد (Intentionally-made): تبدأ الفكرة بمقولة Richard Feynman (1959) وتتحقق عملياً باختراع STM و AFM على يد Binnig (نوبل 1986).", "في الزجاج الملون والخزف (عملي ص10–12): احفظ كأس الملك Lycurgus cup (أخضر من الخارج، أحمر ياقوتي والملك بنفسجي من الداخل، نسب 66.2% فضة + 31.2% ذهب + 2.6% نحاس)، وPurple of Cassius (ذهب + tin dioxide)، وFamille rose (20–60 nm)، وزجاجات فاراداي (5, 50, 100, 200 nm).", "في الإلكترونيات (ص12): احفظ تواريخ الترانزستور (1947 ← 1965: 30 ← 1971: 2000 ← اليوم: 50 Billion في شريحة 2 nm) وانتبه أن 50 million في الكتاب خطأ مطبعي نبّهت الدكتورة لتصحيحه!", "احفظ 4 تعريفات أساسية من ميدتيرم ص2: Mie theory، وGMR effect (1988)، وAnodizing (طبقة أوكسيد واقية على الألومنيوم)، وFullerenes C60 (Geodesic dome & Football) + Liquid crystals (الحالة الرابعة للمادة، درجتي انصهار الكوليسترول 145.5°C و 178.5°C، شاشات الموبايل)."], "high": 5}, {"num": 4, "title": "التأثيرات النانوية الأساسية والخواص (Ch 4)", "first": 16, "last": 22, "audio": "audio/unit_04.mp3", "duration": "12:38", "story": ["دي أطول وأغنى وحدة في الميدتيرم (ص3–4) والعملي (ص14–18): بتفسّر ليه المادة بتتغير لما تنزل للنانو فيزيائياً وكيميائياً.", "الفيزياء: فرّق بين Classical physics (صعود التل بطاقة أعلى من الحاجز) وQuantum physics / Tunneling (اختراق الحاجز مباشرة كما في STM).", "الكيمياء (سؤال Classify المضمون): Intramolecular (روابط داخلية كيميائية: Ionic & Covalent) مقابل Intermolecular (روابط بينية فيزيائية تعطي الشكل الثلاثي: Ion-ion, Van der Waals, Hydrogen, Hydrophobic).", "السطح والطاقة (عملي ص15–17): تقسيم المكعب يثبّت الحجم ويضاعف مساحة السطح؛ الشكل يغير المساحة (Wires h>>d vs Disks h<<d)؛ وتجمع المكعبين A+B (Agglomeration) يخفض الطاقة من 12γ إلى 10γ ولذلك نضيف Surfactant!", "الحفز والكشف والكهرباء (ص16–18): Nano-catalyst (Pt و nanogold) و Detection (locks & keys)، ومخطط فجوة الطاقة Band gap (Insulator كبيرة / Semiconductor قليلة / Conductor متداخلة)، والذهب Macro أصفر vs Nano 15 nm أحمر."], "high": 7}, {"num": 5, "title": "طرق الفحص STM و AFM والتصنيع (Ch 5–6)", "first": 23, "last": 25, "audio": "audio/unit_05.mp3", "duration": "11:01", "story": ["آخر 3 صفحات في كتاب العملي (ص19–21) من أهم صور الامتحان وأقوى سؤال مقارنة (Compare STM vs AFM).", "افهم أولاً حدود الميكروسكوبات القديمة: Optical (ضوء مرئي حتى 2000×) و Electron SEM/TEM (أشعة كهرومغناطيسية حتى 2 مليون×) لا تصل للتصوير الذري الفردي.", "ميكروسكوب STM (ص19–20): إبرة Tungsten رفيعة (3 mm) تبعد أقل من 0.1 nm بدون ملامسة (تشبيه برج إيفل 300 m على بُعد 0.01 mm)، تقيس Tunneling current (nanoampere) في vacuum، وترسم Signal trace (يرتفع فوق الذرة وينخفض بين الذرتين). يشترط عينة conducting أو semiconducting (أو طلاء العازل بذهب).", "ميكروسكوب AFM (ص21): يحل عيب STM لأنه يقيس القوى (attractive/repulsive) لا التيار؛ يناسب العينات العازلة والحيوية (DNA وبروتين) في الهواء أو السائل، ويقدر يكتب/يختم بالنانو! احفظ الـ 5 بيانات على رسمته بدقة.", "اختم بطريقتي التصنيع (Fabrication): Top-down (تكسير/طحن من الكبير للصغير) و Bottom-up (بناء ذرة بذرة من الصغير للكبير) مع اشتراط Clean room خالية من الغبار."], "high": 3}], "slides": [{"slide_num": 1, "unit": 1, "kind": "midterm", "page_label": "ميدتيرم ص 1", "display_title": "التعريفات الأساسية: Nano / Nanoscience / Nanotechnology / Nanomaterial", "image": "slides_images/midterm_01.jpg", "importance": "high", "intro": "أول وأهم صفحة في ملف الميدتيرم: تحتوي على 6 تعريفات أساسية تأتي مباشرة في أسئلة Define و MCQ و Complete.", "explanation": ["أصل كلمة `nano` يوناني ومعناها قزم (`dwarf`) أي حجم بالغ الصغر (`very small size`)؛ و1 نانومتر يساوي 10⁻⁹ متر (واحد على بليون من المتر).", "**Nanoscience:** دراسة الظواهر والتحكم في المواد (`study of phenomena and manipulation of materials`) على المستوى الذري والجزيئي حيث تختلف الخصائص جوهرياً عن الحجم الكبير (`macroscale / bulk`). مثال الذهب: لونه وخواصه الضوئية والميكانيكية والكهربية تتغير جذرياً بل وتنعكس في النانو.", "**Nanotechnology:** دراسة التراكيب بالغة الصغر، ومعالجة الذرات أو الجزيئات أو المركبات الفردية (`treatment of individual atoms, molecules, or compounds`) لإنتاج مواد وأجهزة بخصائص خاصة.", "**Nanotechnologies (بالجمع):** تشمل المراحل الأربع الكاملة: التصميم (`design`) والفحص/التوصيف (`characterization`) والإنتاج (`production`) والتطبيق (`application`) بالتحكم في الشكل والحجم عند مقياس النانو.", "**The nanometer scale:** يُعرّف من **1 إلى 100 nm** (أكبر من 100 nm مثل 120–130 nm لا يُعد نانومترياً في المعمل). و**Nanomaterial:** أي جسم يملك **بُعداً واحداً على الأقل** (`at least one dimension`) في نطاق 1–100 nm."], "labels": ["nano = Greek word meaning 'dwarf' (very small size)", "Nanoscience: study of phenomena & manipulation at atomic/molecular scale", "Nanotechnology: treatment of individual atoms/molecules to produce materials & devices", "Nanotechnologies: design, characterization, production and application", "Nanometer scale: 1 to 100 nm", "Nanomaterial: at least one dimension in 1–100 nm"], "traps": "انتبه في الـ MCQ للفرق بين Nanotechnology (معالجة الذرات لتصنيع مواد/أجهزة) و Nanotechnologies (أربع كلمات: design, characterization, production, application)، ولشرط (at least ONE dimension) في تعريف Nanomaterial وليس شرطاً أن تكون الأبعاد الثلاثة كلها أقل من 100 nm!", "questions": [{"type": "Define", "q": "What is the Greek origin and meaning of the prefix 'nano'?", "a": "Greek word meaning 'dwarf', and it means very small size (1 nm = 10⁻⁹ m)."}, {"type": "Compare", "q": "Differentiate between Nanoscience, Nanotechnology, and Nanotechnologies.", "a": "Nanoscience: study of phenomena and manipulation of materials at atomic/molecular scale where properties differ from bulk. Nanotechnology: treatment of individual atoms, molecules, or compounds into structures to produce materials/devices with special properties. Nanotechnologies: design, characterization, production and application of structures, devices and systems by controlling shape and size at the nanometer scale."}, {"type": "Define / MCQ", "q": "Define 'Nanomaterial' and 'The nanometer scale'.", "a": "Nanometer scale: 1 to 100 nm. Nanomaterial: an object that has at least one dimension in the nanometer scale (approximately 1 to 100 nm)."}], "terms": [0, 1, 2, 3, 4, 5]}, {"slide_num": 2, "unit": 1, "kind": "practical", "page_label": "عملي ص 1", "display_title": "مقياس النانو (1 nm = 3.5 ذرة ذهب) + جدول الأبعاد + سُلّم الأحجام", "image": "slides_images/practical_01.jpg", "importance": "high", "intro": "صفحة عملي دسمة فيها 3 عناصر: رسمة ذرات الذهب، جدول تصنيف الأبعاد (3D/2D/1D)، ومسطرة مقارنة الأحجام من جزيء الماء حتى كرة التنس.", "explanation": ["الرسمة العلوية توضّح أن **1 نانومتر يساوي 3.5 ذرة ذهب** (وفي المحاضرة الرابعة ذكرت الدكتورة أنه يعادل أيضاً 8 ذرات هيدروجين أو جزيء جلوكوز واحد C₆H₁₂O₆). تنبّه: عند تحويل الذهب للنانو نكسّر الجزيء لا الذرة نفسها.", "جدول الأبعاد يصنّف المواد النانوية حسب عدد الأبعاد الأقل من 100 nm: (3 أبعاد ← nanoparticles, quantum dots, nano-shells, nano-rings, microcapsules)، (بُعدان ← nano-tubes, nano-fibers, nano-wires لأن الطول كبير جداً ككابلات النت)، (بُعد واحد ← thin films, layers, coatings لأن السُمك فقط أقل من 100 nm كطلاء السيارات والسكاكين).", "المسطرة السفلية تبدأ من جزيء الماء `0.1 nm` ثم الجلوكوز `1 nm` ثم الأجسام المضادة `10 nm` ثم الفيروس `100 nm` (نهاية نطاق النانو) ثم البكتيريا `1000 nm` ثم الخلية السرطانية `10,000 nm` ثم نقطة الطباعة `100,000 nm` وحتى كرة التنس `100,000,000 nm`. المواد النانوية إذن أكبر من الذرة المفردة وأصغر من البكتيريا والخلايا."], "labels": ["One nanometer → 1 nm = 3.5 gold atoms", "All three dimensions < 100 nm: Nanoparticles, quantum dots, nano-shells, nano-rings, microcapsules", "Two dimensions < 100 nm: Nano-tubes, nano-fibers, nano-wires", "One dimension < 100 nm: Thin films, layers and coatings", "Scale: Water (0.1) → Glucose (1) → Antibody (10) → Virus (100) → Bacteria (1000) → Cancer cell (10,000) → A period (100,000) → Tennis ball (100,000,000 nm)", "Nanodevices (1–100 nm): Nanopores, Dendrimers, Nanotubes, Quantum dots, and Nanoshels"], "traps": "أشهر سؤال في سُلّم الأحجام: أين ينتهي نطاق الـ Nanomaterials؟ عند 100 nm (الـ Virus)، أما البكتيريا (1000 nm) والخلية السرطانية (10,000 nm) فأكبر من مقياس النانو!", "questions": [{"type": "Label / Complete", "q": "1 nm equals approximately how many gold atoms?", "a": "3.5 gold atoms."}, {"type": "Classify", "q": "Classify nanomaterials according to their dimensions (< 100 nm) with examples.", "a": "3D (<100 nm): nanoparticles, quantum dots, nano-shells, nano-rings, microcapsules. 2D (<100 nm): nano-tubes, nano-fibers, nano-wires. 1D (<100 nm): thin films, layers, coatings."}, {"type": "Label (Practical)", "q": "Arrange on the scale from 0.1 nm to 100,000,000 nm: Bacteria, Water, Virus, Glucose, Tennis ball, Antibody, Cancer cell.", "a": "Water (0.1) → Glucose (1) → Antibody (10) → Virus (100) → Bacteria (1000) → Cancer cell (10,000) → A period (100,000) → Tennis ball (100,000,000 nm)."}], "terms": [4, 5, 6, 7, 8]}, {"slide_num": 3, "unit": 1, "kind": "practical", "page_label": "عملي ص 2", "display_title": "أمثلة رقمية لمقياس النانو + رسمة تكامل علوم Nanoscience", "image": "slides_images/practical_02.jpg", "importance": "high", "intro": "تضم 8 أرقام ذهبية لأسئلة Complete/MCQ، ورسمة السهم الأفقي التي تشرح أن Nanoscience علم متداخل أفقياً مع 7 علوم.", "explanation": ["الأمثلة الرقمية تُقرّب لنا صِغر النانومتر: الأظافر تنمو بمعدل `1 nm/s`، والشعر وزحزحة القارات `a few nm/s`، وقطر رأس الدبوس مليون نانومتر (`1,000,000 nm`)، وقطر شعرة الإنسان `80,000 nm`، وعرض شريط الـ `DNA` من `1–2 nm`.", "تطور الإلكترونيات: معالج `Pentium Core Duo` سنة `2009` كان `45 nm`، وأحدث شريحة من `IBM` بحجم `2 nm` تحتوي `50 Billion transistors`.", "الرسمة السفلية توضّح أنه لا يوجد علم منفصل اسمه Nanoscience، بل هو علم متداخل أفقياً (`horizontal-integrating interdisciplinary science`) يربط 7 علوم معاً: الكيمياء والأحياء والفيزياء والبيولوجيا الجزيئية والهندسة وعلم السطح والتكنولوجيا الحيوية."], "labels": ["Fingernails grow: 1 nm/second | Hair & Continents drift: a few nm/second", "Head of a pin: 1,000,000 nm | Human hair: 80,000 nm | DNA width: 1–2 nm", "Pentium Core Duo (2009): 45 nm | IBM latest chip (2 nm): 50 Billion transistors", "Horizontal arrow: NANOSCIENCE", "Caption: Nanoscience is a horizontal-integrating interdisciplinary science", "7 bars: Chemistry | Biology | Physics | Molecular biology | Engineering | Surface science | Biotechnology"], "traps": "انتبه للفرق بين رسمة ص2 (Nanoscience = horizontal-integrating interdisciplinary science مع الـ 7 علوم) ورسمة ص3 (Nanotechnologies = VERTICAL INDUSTRIAL SECTORS مع الـ 11 قطاعاً صناعياً)!", "questions": [{"type": "Complete / MCQ", "q": "Human hair diameter is about ___ nm, while DNA molecule is ___ nm wide.", "a": "Human hair: 80,000 nm in diameter; DNA molecule: 1–2 nm wide."}, {"type": "Label (Practical)", "q": "Name the horizontal arrow and the 7 integrated sciences shown in the diagram.", "a": "Arrow: NANOSCIENCE (horizontal-integrating interdisciplinary science). Sciences: Chemistry, Biology, Physics, Molecular biology, Engineering, Surface science, Biotechnology."}], "terms": [1, 9]}, {"slide_num": 4, "unit": 1, "kind": "practical", "page_label": "عملي ص 3", "display_title": "القطاعات الصناعية للـ Nanotechnologies + تدرج ورقة اللوتس (Macro → Micro → Nano)", "image": "slides_images/practical_03.jpg", "importance": "medium", "intro": "تربط تطبيقات تكنولوجيا النانو بـ 11 قطاعاً صناعياً، وتُظهر بالصور الفرق بين الرؤية بالعين المجردة والميكروسكوب والنانو على ورقة شجر.", "explanation": ["الصورة العلوية: سهم `NANOTECHNOLOGIES` يخدم `VERTICAL INDUSTRIAL SECTORS` (أشهرها الصحة والأدوية كاستهداف الأورام وكبسولات الشاي الأخضر، والاتصالات والكمبيوتر والطاقة والزراعة والغذاء والرياضة والمواصلات والفضاء والدفاع).", "الصورة السفلية: ورقة اللوتس تبدو ملساء في `MACRO (A)` بالعين المجردة، لكن مع التكبير في `MICRO (B) and (C)` ثم `NANO (D)` تظهر تعريجات وزوائد نانوية كثيرة جداً تزيد مساحة السطح وتمنحها خاصية التنظيف الذاتي."], "labels": ["Arrow & title: NANOTECHNOLOGIES — VERTICAL INDUSTRIAL SECTORS", "11 sectors: Energy | Chemical | Sport | Telecommunication | Computers/data storage | Construction | Transportation | Health care/pharmaceuticals | Biotechnology | Aerospace/defence | Agriculture & Food", "Bottom figure: MACRO (A) → MICRO (B) and (C) → NANO (D)"], "traps": "لا تخلط بين `MACRO (A)` و `MICRO (B) and (C)` و `NANO (D)` في الترتيب من اليسار لليمين.", "questions": [{"type": "Label (Practical)", "q": "Identify the labels A, B/C, and D in the leaf magnification sequence.", "a": "MACRO (A) → MICRO (B) and (C) → NANO (D)."}, {"type": "Short Note", "q": "Mention 5 vertical industrial sectors served by Nanotechnologies.", "a": "Health care/pharmaceuticals, Computers/data storage, Telecommunication, Energy, Agriculture & Food (also Chemical, Sport, Construction, Transportation, Biotechnology, Aerospace/defence)."}], "terms": [3]}, {"slide_num": 5, "unit": 2, "kind": "practical", "page_label": "عملي ص 4", "display_title": "النانو الطبيعية (1–3): البراكين، انتفاش الطين (Clay swelling)، وأنواع المحاليل", "image": "slides_images/practical_04.jpg", "importance": "high", "intro": "بداية الفصل الثاني (Natural nano-materials): ثلاث صور عملي أساسية عن البراكين وطبقات الطين والفرق بين المحلول الحقيقي والغروي والمعلق.", "explanation": ["**1. البراكين والتآكل الطبيعي:** الحرارة الشديدة في البركان تصغّر المعادن إلى النانوسايز، ولخفة وزنها تنتشر عالمياً بالرياح وتحمل عناصر سامة (`Cd, Tl, As, Hg, Pb, Te, Bi`).", "**2. المعادن والطين (`Clay swelling`):** التربة الطينية مكونة من طبقات سيليكا (`Silica layers`) وبينها أيونات موجبة (`Cations`) تجذب جزيئات الماء (`Hydrated cations`) فتتمدد الطبقات وتنتفش، وهذا يفسر احتفاظ الطين بالرطوبة وخطر هبوط الطرق والمباني فوقه (عكس الرمل الصحراوي الذي يجف سريعاً).", "**3. المحاليل الغروية (`Types of Solutions`):** في `True solution (< 1 nm)` كالسكر والملح تدخل الجزيئات في المسافات البينية للماء فلا تظهر بالفلتر أو الميكروسكوب؛ وفي `Colloidal solution (1–100 nm)` كالبروتين والدم واللبن تظل الجزيئات معلقة متماسكة بالماء؛ أما `Suspension (> 100 nm)` فجزيئاته كبيرة جداً."], "labels": ["1) Nanoparticles from volcanic eruption: Nanoparticles are spread worldwide | Accumulation of toxic elements by nanoparticles (Cd, Tl, As, Hg, Pb, Te, Bi)", "2) Clays Layered structure: Silica layers | Cation", "2) Clay swelling: Hydrated cations and Expansion of layers", "3) Types of Solutions: True solution (Size < 1 nm) | Colloidal solution (Size 1–100 nm) | Suspension (Size > 100 nm)"], "traps": "احفظ حدود المقاسات الثلاثة بدقة: True solution أقل من 1 nm، Colloidal من 1 إلى 100 nm (نفس مدى النانو!)، Suspension أكبر من 100 nm.", "questions": [{"type": "Label (Practical)", "q": "Label the two clay diagrams showing before and after water absorption.", "a": "Top: Clays Layered structure (Silica layers + Cation). Bottom: Clay swelling (Hydrated cations and Expansion of layers)."}, {"type": "Compare / Label", "q": "Compare True solution, Colloidal solution, and Suspension by particle size.", "a": "True solution: < 1 nm; Colloidal solution: 1–100 nm; Suspension: > 100 nm."}], "terms": [10, 11, 12, 13]}, {"slide_num": 6, "unit": 2, "kind": "practical", "page_label": "عملي ص 5", "display_title": "تشتت الضوء في الغرويات + تركيب الكيراتين (Keratin) والكولاجين", "image": "slides_images/practical_05.jpg", "importance": "high", "intro": "تشرح تجربة الكشاف الضوئي (تأثير تيندال في الغرويات) وتدرج ألياف الكيراتين ودور الحمض الأميني Cysteine مقابل Glycine في الكولاجين.", "explanation": ["**تشتت الضوء (`Light scattering`):** عند تسليط ضوء `Flashlight` على كوب `Water` يمر الضوء دون تشتت، بينما في كوب `Colloid` تشتت الجزيئات النانوية الضوء فتظهر حزمة الضوء واضحة. **سؤال Explain مهم:** سبب لون وعكارة الدم (هيموجلوبين/RBCs) واللبن (بروتين الكازين) هو تشتت الضوء بواسطة الجزيئات النانوية الغروية.", "**4. الكيراتين (`Keratin`):** بروتين تركيبي في الجلد والشعر والأظافر والحوافر والريش والقرون. يتدرج تركيبه من `α-helix chain (~45 nm)` ← `Dimer (2 nm)` ← `Protofilament` ← `Protofibril` ← `Intermediate filament (7 nm)`.", "**الفرق بين الشعر والأظافر (`Explain`):** يحتوي الكيراتين على `cysteins` التي تكوّن روابط `disulphide bonds` قوية؛ شعر الإنسان به حوالي **14% cysteins** فيكون مرناً، بينما الأظافر والحوافر والمخالب بها نسبة أعلى فتكون صلبة (`rigid`). أما `Collagen` فغني بـ `glycine` (أصغر حمض أميني) ويكوّن `flexible triple-helix`."], "labels": ["Top diagram: Flashlight | Water | Colloid", "Bottom left: Keratin (0.51 nm)", "Bottom right (Keratin intermediate filaments): α-helix chain (~45 nm) → Dimer (2 nm) → Protofilament → Protofibril → Intermediate filament (7 nm)", "Key numbers: Keratin in human hair = ~14% cysteins (disulphide bonds); Collagen = high glycine (flexible triple-helix)"], "traps": "لا تخلط بين الحمض الأميني المسؤول عن صلابة الكيراتين (`Cysteine` عبر `disulphide bonds`) والحمض الأميني المسؤول عن مرونة الكولاجين (`Glycine` في `triple-helix`).", "questions": [{"type": "Explain", "q": "Why do blood and milk appear colored and turbid instead of clear true solutions?", "a": "Because they are natural colloids containing nano-sized particles (proteins/casein/RBCs) that scatter light (light scattering)."}, {"type": "Explain / Complete", "q": "Why are nails and hooves more rigid than human hair although both are made of keratin?", "a": "Because rigidity depends on the amount of cysteins forming strong disulphide bonds; human hair has ~14% cysteins while nails, hooves, and claws have a higher percentage."}], "terms": [14, 15]}, {"slide_num": 7, "unit": 2, "kind": "practical", "page_label": "عملي ص 6", "display_title": "الكولاجين + حرير العنكبوت (Spider silk) + تدرج تركيب العظم (Bone)", "image": "slides_images/practical_06.jpg", "importance": "high", "intro": "ثلاث صور بالغة الأهمية في العملي: تدرج الكولاجين، والبنية النانوية لبروتين Fibroin في حرير العنكبوت، ومستويات العظم الأربعة.", "explanation": ["**Collagen Structure:** تتجمع الأحماض الأمينية (`Amino Acid`) لتكوين جزيء الكولاجين الحلزوني الثلاثي (`Collagen Molecule`) ثم تتجمع في ألياف (`Collagen Fiber`).", "**5. حرير العنكبوت (`Spider silk`):** أقوى مادة طبيعية معروفة (**حوالي 5 أضعاف قوة الصلب بنفس الوزن**). **سؤال Explain:** سبب قوته الخارقة هو بروتين الـ **`fibroin`** وتنظيمه النانوي المكوّن من منطقتين: `A-semi-amorphous domain` (للمرونة) و `B-beta-sheet nanocrystal` (للقوة).", "**6. المواد المعدنية الطبيعية (`Bone`):** يجمع العظم بين صفتين متضادتين: صلب (`rigid`) ومرن (`flexible`) وخفيف ومسامي (`porous`) بفضل الجمع بين ألياف الكولاجين المرنة (`Collagen fibrils`) وبلورات الهيدروكسي أباتيت المعدنية الصلبة (`Hydroxyapatite crystals`)."], "labels": ["Top: Collagen Structure — Amino Acid → Collagen Molecule → Collagen Fiber", "Middle (Spider silk): spider web | silk fibril nanostructure | A-semi-amorphous domain | B-beta-sheet nanocrystal", "Bottom (Bone hierarchy): Ultra-structure (5 mm) → Micro-structure (10 µm) → Nano-structure (500 nm) → Composition (5 nm: Collagen fibrils + Hydroxyapatite crystals)"], "traps": "انتبه للفرق بين رقمين مهمين في المنهج: **Spider silk** أقوى **5 مرات** من الصلب بنفس الوزن (ص6)، بينما **Carbon nanotubes** أقوى **100 مرة** من الصلب وأخف 6 مرات (المحاضرة 4)!", "questions": [{"type": "Explain", "q": "Why is spider silk about 5 times stronger than steel of the same weight?", "a": "Due to the protein that makes up silk (fibroin) and its extraordinary supramolecular organization at the nanoscale (semi-amorphous domain + beta-sheet nanocrystals)."}, {"type": "Label (Practical)", "q": "Name the 4 bone hierarchy levels and the two components at the 5 nm scale.", "a": "Ultra-structure (5 mm) → Micro-structure (10 µm) → Nano-structure (500 nm) → Composition (5 nm): Collagen fibrils & Hydroxyapatite crystals."}], "terms": [15, 16, 17]}, {"slide_num": 8, "unit": 2, "kind": "practical", "page_label": "عملي ص 7", "display_title": "رأس عظمة الفخذ (Femoral head) + ترتيب العظم المتزحزح (67 nm) + حجر الأوبال", "image": "slides_images/practical_07.jpg", "importance": "high", "intro": "تُفرّق بين العظم القشري والإسفنجي، وتوضّح هندسة توزيع بلورات الكالسيوم فوسفات (تشبيه فلنكات القطر)، وتركيب حجر الأوبال الكريم.", "explanation": ["**رأس الفخذ (`Femoral head`):** تتكون القشرة الخارجية الصلبة من `cortical bone (>2 mm)` والداخل المسامي الإسفنجي من `cancellous bone (>4 mm / ~50 µm)`، ولذلك كسر رأس الفخذ صعب وغالباً يحتاج تغيير مفصل.", "**الترتيب المتزحزح (`staggered arrangement`):** تتوزع بلورات `calcium-phosphate` (سُمكها `2–4 nm`) بين جزيئات الكولاجين الحلزونية الثلاثية (طولها `300 nm`) بمسافة تزحزح منتظمة **`67 nm`** وتباعد `1.5 nm` بحيث لا توجد أي نقطة ضعيفة في أي مقطع طولي. **سؤال Explain مهم:** عظم كبار السن أسهل في الكسر لأن مرونة الكولاجين تقل مع العمر فتزيد نسبة المعادن (`more mineralized / stiffer`) فينكسر بسهولة.", "**7. حجر الأوبال (`Opal nanostructure`):** كرات سيليكا مرتبة بنظام بلوري ثلاثي الأبعاد تشتت الضوء بزوايا مختلفة فتنتج ظاهرة الـ **`Iridescence`**."], "labels": ["Top (Femoral head): cancellous bone (>4mm, ~50µm) | cortical bone (>2mm)", "Middle (Regularly repeating, staggered arrangement of bone composite): 67 nm | 1.5 nm | calcium-phosphate particles with thickness = 2–4 nm | collagen molecules triple-helices, 300 nm long", "Bottom (Opal nanostructure): a) Opal gem | b) Silica spheres (SEM) | c) 3D lattice arrangement"], "traps": "لا تنسَ رقم `67 nm` (مسافة التزحزح بين طبقات بلورات الكالسيوم فوسفات) و `300 nm` (طول جزيء الكولاجين) و `2–4 nm` (سُمك بلورات الكالسيوم فوسفات).", "questions": [{"type": "Label (Practical)", "q": "Identify the two bone types in the Femoral head diagram and their scales.", "a": "cancellous bone (spongy inside, >4mm / ~50µm) and cortical bone (hard outer shell, >2mm)."}, {"type": "Explain", "q": "Why do older bones break more easily than younger bones?", "a": "Because with age collagen elasticity decreases while older bones become more mineralized, making them stiffer and more brittle."}], "terms": [17, 18]}, {"slide_num": 9, "unit": 2, "kind": "practical", "page_label": "عملي ص 8", "display_title": "أجنحة فراشة Morpho rhetenor + أوراق اللوتس (Lotus leaves)", "image": "slides_images/practical_08.jpg", "importance": "high", "intro": "من أشهر صور العملي: تدرج جناح فراشة Morpho rhetenor الأزرق المتلألئ، وسببا خاصية طرد الماء الفائقة (super-hydrophobic) في ورق اللوتس.", "explanation": ["**فراشة `Morpho rhetenor`:** الجناح الأزرق المتلألئ (`Iridescence`) ليس سببه صبغة زرقاء بل تركيب نانوي متدرج: الجناح يتكون من حراشف (`scales`)، وكل حرشفة بها حواف (`ridges`) تفصل بينها مسافات تُكوّن **`photonic crystal`**، وكل حافة تحتوي تفرعات دقيقة كشجرة الكريسماس تُسمى **`setae (fir trees)`** فتُحدِث انعكاسات وتشتيتاً ضوئياً مبهراً.", "**8. أوراق اللوتس (`Lotus leaves`):** رمز النقاء (`purity`) لأنها لا تتبلل ولا يلتصق بها التراب (`super-hydrophobic`). والسببان المطبوعان في الصفحة مهمان جداً في `Explain` و `Complete`:\n1. بلورات الشمع (`Wax crystals`) التي توفر طبقة طاردة للماء (`water-repellent layer`).\n2. السطح الخشن للخلايا البشرية (`Rough surfaces of epidermal cells`)."], "labels": ["Top: Morpho rhetenor", "Wing sequence: Morpho rhetenor → scales → photonic crystal → setae (fir trees)", "Middle: Lotus leaf | Water droplet on lotus leaf", "2 causes of super-hydrophobic property: (1) Wax crystals (water-repellent layer) | (2) Rough surfaces of epidermal cells", "Bottom (a–d): (b) 100 µm | (c) 1 µm | (d) Debris | Wax crystals | Epidermal cell micro-structure of lotus leaf"], "traps": "فرّق بين تسلسل جناح الفراشة (`scales → photonic crystal → setae [fir trees]`) وتسلسل قدم البرص في الصفحة التالية (`Scansors → setae → spatulae`).", "questions": [{"type": "Label (Practical)", "q": "Write the 4 labels in order for the structure of the Morpho rhetenor's wings.", "a": "Morpho rhetenor → scales → photonic crystal → setae (fir trees)."}, {"type": "Explain", "q": "What are the two reasons for the super-hydrophobic property of lotus leaves?", "a": "1) Wax crystals which provide a water-repellent layer. 2) Rough surfaces of epidermal cells."}], "terms": [18, 19, 20]}, {"slide_num": 10, "unit": 2, "kind": "practical", "page_label": "عملي ص 9", "display_title": "التنظيف الذاتي في اللوتس + أقدام البرص (Geckos' feet)", "image": "slides_images/practical_09.jpg", "importance": "high", "intro": "تُقارن بين السطح الأملس والسطح الخشن ذاتي التنظيف، وتعرض التكبير الخماسي لقدم البرص (Geckos' feet).", "explanation": ["**مقارنة التنظيف الذاتي (أعلى الصفحة):** على `Smooth surface` يثبت التراب وتتفرد قطرة الماء وتنزلق فوقه تاركةً التراب مكانه؛ أما على `Self-cleaning rough surface` فذرات التراب تقف على قمم خشنة غير مستقرة فتحتفظ قطرة الماء بشكلها الكروي وتتدحرج جارفةً التراب معها (تُقلّد هذه الخاصية في أقمشة الـ `dry-fit` وبدل الغطس المقاومة للماء والتراب).", "**9. أقدام البرص (`Geckos' feet`):** تمشي على السقف ضد الجاذبية وتظل نظيفة فوق التراب بسبب التفرع النانوي الذي يضاعف مساحة السطح (`surface area`) جداً مقارنة بوزن البرص: القدم تحتوي حواف صغيرة `Scansors (small ridges)` (تظهر `Adhesive Lamellae`) ← صفوف شعيرات `setae` (`75 µm`) ← شعيرة مفردة `Seta` (`20 µm`) ← ملايين النهايات المفلطحة `spatulae` (`1 µm`)."], "labels": ["Top diagram: Smooth surface | Self-cleaning rough surface", "Bottom 5-step zoom: Gecko → Scansors (small ridges) [Adhesive Lamellae] → setae (Arrays of Setae, 75 µm) → Seta (20 µm) → spatulae (1 µm)"], "traps": "ذكرت الدكتورة صراحةً في المحاضرة 3 أن سؤال «ليه الـ gecko's feet بتفضل نضيفة حتى لو ماشي على dirt» وسؤال «ليه الـ lotus leaves رمز للـ purity» من أهم أسئلة Explain في المنهج!", "questions": [{"type": "Label (Practical)", "q": "Fill in the 5 labels of the Gecko's foot zoom sequence.", "a": "Gecko → Scansors (small ridges) → setae (Arrays of Setae, 75 µm) → Seta (20 µm) → spatulae (1 µm)."}, {"type": "Explain", "q": "Explain how a gecko can walk on ceilings against gravity AND keep its feet clean on dirt.", "a": "Hierarchical nanostructures (scansors → setae → spatulae) enormously increase the contact surface area relative to body weight (allowing climbing), and create a very rough surface where dirt particles cannot adhere stably so they fall off easily."}], "terms": [20, 21]}, {"slide_num": 11, "unit": 3, "kind": "midterm", "page_label": "ميدتيرم ص 2", "display_title": "أنواع النانو وتعريفات التاريخ وميكانيكا الكم (9 تعريفات أساسية)", "image": "slides_images/midterm_02.jpg", "importance": "high", "intro": "ثاني صفحة في ملف الميدتيرم: تضم تصنيف المواد النانوية (مقصودة/غير مقصودة) و8 تعريفات أساسية من الفصلين 2 و3 وبداية الفصل 4.", "explanation": ["**Types of Nanomaterials:**\n1) `Non-intentionally-made`: طبيعية في البيئة (`proteins, viruses, volcanic eruptions`) أو ناتجة من نشاط بشري بدون قصد (`diesel combustion`).\n2) `Intentionally-made`: تُصنّع عمداً عبر عملية تصنيع محددة (`defined fabrication process`) — وهي مجال الـ Nanotechnology.", "**Iridescence:** تغير لون الجسم عند النظر إليه من زوايا مختلفة (`shift in color when observed at different angles`).", "**Purple of Cassius:** خليط غروي من جزيئات الذهب النانوية وثاني أكسيد القصدير (`tin dioxide`) في الزجاج.", "**Mie theory:** معالجة رياضية لتشتت الضوء تصف العلاقة بين المعادن الغروية النانوية والخواص الضوئية لمحاليلها (للعالم `Gustav Mie`).", "**GMR effect (`1988`):** تغير كبير غير متوقع في المقاومة الكهربية لطبقات رقيقة جداً من معادن مغناطيسية وغير مغناطيسية عند وجود مجال مغناطيسي.", "**Anodizing:** ترسيب طبقة أكسيد واقية رقيقة (`thin protective oxide layer`) على سطح الألومنيوم لحمايته من التآكل.", "**Fullerenes (`buckyball`):** جزيء مكون من 60 ذرة كربون (`C60`) مرتبة بشكل يشبه كرة القدم (`football`).", "**Liquid crystal:** حالة وسطية بين السائل (توزيع عشوائي) والصلب (تركيب منتظم) وتجمع خصائص مهمة منهما. و**Quantum mechanics:** نموذج علمي يصف حركة وطاقة الذرات والإلكترونات."], "labels": ["Non-intentionally-made vs Intentionally-made nanomaterials", "Iridescence | Purple of Cassius (gold NPs + tin dioxide)", "Mie theory (mathematical treatment of light scattering)", "GMR effect (magnetic & non-magnetic thin layers + applied magnetic field)", "Anodizing (thin protective oxide layer on aluminum)", "Fullerenes (buckyball, C60, football) | Liquid crystal | Quantum mechanics"], "traps": "انتبه في `Anodizing`: النص الرسمي للميدتيرم يذكر سطح الألومنيوم (`aluminum surface`)، وفي `Purple of Cassius` يذكر معدنين بالاسم: `gold nanoparticles` و `tin dioxide`!", "questions": [{"type": "Compare", "q": "Compare Non-intentionally-made and Intentionally-made nanomaterials with examples.", "a": "Non-intentionally-made: naturally occurring (proteins, viruses, volcanic eruptions) or unintentional human byproducts (diesel combustion). Intentionally-made: produced through a defined fabrication process (e.g., nanogold, microchips)."}, {"type": "Define", "q": "Define: Mie theory, GMR effect, Anodizing, Fullerenes, and Quantum mechanics.", "a": "Mie theory: mathematical treatment of light scattering relating colloid-sized metals to optical properties of their solutions. GMR: electrical resistance of very thin magnetic/non-magnetic metal layers changes unexpectedly largely in an applied magnetic field. Anodizing: depositing a thin protective oxide layer on aluminum surface. Fullerenes: buckyball of 60 carbon atoms (C60) shaped like a football. Quantum mechanics: scientific model describing motion and energy of atoms and electrons."}], "terms": [10, 18, 22, 23, 24, 25, 26, 27, 28]}, {"slide_num": 12, "unit": 3, "kind": "practical", "page_label": "عملي ص 10", "display_title": "تاريخ النانو: كأس الملك Lycurgus cup وزجاج الكنائس الملون", "image": "slides_images/practical_10.jpg", "importance": "high", "intro": "أشهر قطعة أثرية في مقرر النانو: كأس الملك ليكورجوس الروماني الذي يغير لونه بتغير جهة الإضاءة، بنسب معادنه الثلاثة المحفوظة.", "explanation": ["**A. `Lycurgus cup`:** قطعة زجاج رومانية من القرن الخامس الميلادي محفوظة بالمتحف البريطاني (`British Museum`).", "**سلوك الألوان (`Explain / Complete`):** عند الإضاءة من الخارج (`from the outside`) يظهر الكأس **أخضر** (`green`). وعند الإضاءة من الداخل (`from the inside`) يظهر الكأس **أحمر ياقوتي** (`ruby-red`) ما عدا صورة الملك فتظهر **بنفسجي** (`purple`).", "**التفسير العلمي (تحليل `SEM` سنة `1990`):** وجود جزيئات نانوية (أقل من `100 nm`) مطمورة في الزجاج مكونة من 3 معادن بنسب دقيقة:\n1. **Silver:** `66.2%`\n2. **Gold:** `31.2%`\n3. **Copper:** `2.6%`.", "**`Stained glass windows`:** شبابيك الكنائس الملونة في العصور الوسطى صُنعت من خليط الزجاج مع مسحوق معادن/ذهب بحجم النانو."], "labels": ["Lycurgus cup (Roman glasswork, 5th century, British Museum)", "Outside illumination → Green", "Inside illumination → Ruby-red (cup) & Purple (King)", "SEM analysis (1990) — particles up to 100 nm: Silver 66.2% | Gold 31.2% | Copper 2.6%", "Stained glass windows (medieval churches: glass + nano-sized metal particles)"], "traps": "لا تعكس الألوان! الأخضر = إضاءة من الخارج (`outside`)، والأحمر الياقوتي + الملك البنفسجي = إضاءة من الداخل (`inside`). واحفظ النسب الثلاث بالترتيب: الفضة أكبر نسبة `66.2%` ثم الذهب `31.2%` ثم النحاس `2.6%` (المجموع `100%`).", "questions": [{"type": "Complete / Explain", "q": "How does the Lycurgus cup appear when illuminated from outside vs inside, and why?", "a": "Outside: green. Inside: ruby-red except the King who looks purple. Reason: presence of nano-sized particles (<100 nm) embedded in the glass consisting of Silver (66.2%), Gold (31.2%), and Copper (2.6%)."}], "terms": [29]}, {"slide_num": 13, "unit": 3, "kind": "practical", "page_label": "عملي ص 11", "display_title": "زجاج الكنائس + Purple of Cassius + الخزف الصيني Famille rose", "image": "slides_images/practical_11.jpg", "importance": "high", "intro": "ثلاث صور أثرية وتاريخية مميزة في العملي يسهل التعرف عليها فوراً بعلاماتها الواضحة.", "explanation": ["الصورة العلوية: نافذة زجاج معشق (`Stained glass window`) بألوانها الزاهية الناتجة عن جزيئات الذهب/المعادن النانوية.", "الصورة الوسطى: 5 قوارير/أنابيب زجاجية متدرجة من الأحمر إلى البنفسجي المائل للأزرق وعنوانها **`The 'purple of Cassius'`** (خليط غروي من `gold nanoparticles` + `tin dioxide` في الزجاج).", "الصورة السفلية (`B. Chinese art`): طبق بورسلين صيني مزخرف يُعرف باسم **`Famille rose`** ويحتوي على جزيئات ذهب نانوية مقاسها **`20–60 nm`**."], "labels": ["Top: Stained glass church window", "Middle: The 'purple of Cassius' (colloidal mixture of gold nanoparticles + tin dioxide in glass)", "Bottom: Famille rose (Chinese porcelain containing gold nanoparticles 20–60 nm in size)"], "traps": "احفظ مقاس الذهب في البورسلين الصيني `Famille rose`: من **20 إلى 60 nm**.", "questions": [{"type": "Identify / Complete", "q": "Identify the Chinese porcelain brand shown and state the size of gold nanoparticles inside it.", "a": "Famille rose — contains gold nanoparticles 20–60 nm in size."}, {"type": "Define", "q": "What is 'The purple of Cassius'?", "a": "A colloidal mixture of gold nanoparticles and tin dioxide in glass."}], "terms": [22, 30]}, {"slide_num": 14, "unit": 3, "kind": "practical", "page_label": "عملي ص 12", "display_title": "أحجام غروي الذهب (فاراداي) + تصغير الإلكترونيات وتصحيح 50 Billion", "image": "slides_images/practical_12.jpg", "importance": "high", "intro": "تجمع زجاجات ألوان الذهب الأربعة (5–200 nm)، وتطور حجم الموبايل، وتواريخ الترانزستور — وتضم أهم خطأ مطبعي نبّهت الدكتورة لتصحيحه!", "explanation": ["**زجاجات الذهب (أعلى الصفحة — مايكل فاراداي):** كلما تغير مقاس جزيئات الذهب (`5nm`, `50nm`, `100nm`, `200nm`) يتغير لون السائل الغروي (`ruby, green, violet`) ويتحول إلى **أزرق (`blue`)** عند إضافة ملح.", "**`Miniaturized electronics` (تطور الموبايلات `1987`–`2000` وصورة أول ترانزستور `1947`):** يتبع قانون **`Moore`** (مؤسس إنتل، `1965`) الذي توقع تضاعف التطور في الشرائح المدمجة كل **`18 شهراً`**.", "**تواريخ الترانزستور:** `1947` أول ترانزستور ← `1965` (`30` ترانزستور في الشريحة) ← `1971` (`2000` ترانزستور) ← `2002` (`90 nm`) ← `2009` (`45 nm`) ← اليوم (`2022`): شريحة `2 nm` تحتوي **`50 Billion` ترانزستور**."], "labels": ["Top 4 bottles: 5nm | 50nm | 100nm | 200nm (gold colloid colors; blue when salt is added)", "Middle: Miniaturized electronics (mobile phones 1987 → 2000)", "Timeline: 1947 (first transistor) | 1965 (30) | 1971 (2000) | Today: 50 BILLION (printed typo says 50 million!)", "Bottom photo: First transistor invented in 1947"], "traps": "⚠️ **تنبيه الدكتورة الحرفي في المحاضرة 3:** عبارة `Today, there are about ... 50 million!` المطبوعة في ص12 عملي (وص39 في الكتاب) **خطأ مطبعي**، والرقم الصحيح هو **50 Billion** (كما كُتب صحيحاً في ص2 عملي)!", "questions": [{"type": "Complete / Trap", "q": "How many transistors were on a chip in 1965, 1971, and today (2 nm IBM chip)?", "a": "1965: 30 transistors; 1971: 2,000 transistors; Today (2 nm chip): 50 Billion transistors (correcting the 50 million typo)."}, {"type": "Explain", "q": "What happens to the color of colloidal gold as particle size decreases or when salt is added?", "a": "The color changes across ruby, green, and violet depending on size (5, 50, 100, 200 nm), and turns blue when salt is added."}], "terms": [31, 32]}, {"slide_num": 15, "unit": 3, "kind": "practical", "page_label": "عملي ص 13", "display_title": "الفوليرين (Geodesic dome / C60 / Football) والبلورات السائلة (Liquid crystals)", "image": "slides_images/practical_13.jpg", "importance": "high", "intro": "مقارنة بصرية مباشرة لبنية الفوليرين C60، وصور البلورات السائلة واستخدامها في شاشات الموبايل المرنة والمنحنية.", "explanation": ["**`Fullerenes and carbon nanotubes`:** جزيء الـ **`buckyball`** يتكون من **`60` ذرة كربون (`C60`)** مرتبة في شكل كرة قدم (`Football`) ومُسمّى على اسم المهندس المعماري `Buckminster Fuller` صاحب القبة الجيوديسية (`Geodesic dome`). الفحم العادي غير موصل لكن بهذا الترتيب تتغير خواصه تماماً.", "**`Liquid crystals`:** حالة رابعة للمادة (سائل بالعين المجردة وبلورات صلبة تحت الميكروسكوب). اكتشفها عالم نبات عند تسخين الكوليسترول فوجد له **درجتي انصهار**: عند `145.5°C` يتحول إلى سائل بلوري، وعند `178.5°C` ينصهر تماماً لسائل متجانس. وتُستخدم أساساً في **شاشات الموبايل (`mobile phone displays`)** والـ `LCD/LED` والشاشات القابلة للطي."], "labels": ["Top 3 photos: Geodesic dome | (C60) | Football", "Middle: Liquid crystal polarized microscopic texture", "Bottom: Liquid crystals are used in mobile phone displays (curved & foldable screens)"], "traps": "احفظ درجتي انصهار الكوليسترول من المحاضرة 3 (`145.5°C` و `178.5°C`)، ولاحظ أن الـ Liquid crystals تُعد **الحالة الرابعة للمادة**.", "questions": [{"type": "Label (Practical)", "q": "Label the three side-by-side images under Fullerenes.", "a": "Geodesic dome | (C60) | Football."}, {"type": "Explain / Complete", "q": "What are liquid crystals and what is their main application shown on page 13?", "a": "A 4th state of matter between liquid and solid sharing properties of both (discovered via cholesterol's two melting points: 145.5°C and 178.5°C). Main application: mobile phone displays (LCD/LED, curved/foldable screens)."}], "terms": [26, 27]}, {"slide_num": 16, "unit": 4, "kind": "midterm", "page_label": "ميدتيرم ص 3", "display_title": "تعريفات Tunneling، الروابط الكيميائية، علم السطح، Agglomeration، Catalyst، و Band gap", "image": "slides_images/midterm_03.jpg", "importance": "high", "intro": "أدسم صفحة في الميدتيرم (9 نقاط وتصنيفان أساسيان): تحتوي على سؤال Classify chemical bonds الذي أكّدت الدكتورة تكراره.", "explanation": ["**Tunneling vs Classic physics:** في الفيزياء الكلاسيكية لا يعبر الجسم حاجز الطاقة إلا إذا امتلك طاقة تكفي للقفز فوقه (`jump over it`)؛ أما في `Tunneling` فيخترق الإلكترون حاجز طاقة محظوراً كلاسيكياً (`classically forbidden`).", "**تصنيف الروابط (`Classify the chemical bonds` — مضمون!):**\n1) **`Intramolecular bonding (chemical interactions)`:** تُغيّر التركيب الكيميائي للجزيء (ولو كُسرت يتدمر الجزيء كـ H₂O)، وتشمل: `Ionic bonds` و `Covalent bonds`.\n2) **`Intermolecular bonding (physical interaction)`:** لا تُغيّر التركيب الكيميائي لكنها مسؤولة عن الشكل ثلاثي الأبعاد (`3D structures`) كالبروتين (السبحة وسلك التليفون وتكسيره بالـ HCl في الـ denaturation) والـ DNA، وتشمل: `Ion-ion bonds`، `Van der Waals interactions`، `Hydrogen bonds`، `Hydrophobic interactions`.", "**Surface science:** العلم الذي يدرس الخواص الكيميائية والفيزيائية والبيولوجية للأسطح. و**Interface:** الحد الفاصل بين طورين (`boundary between two phases`: المادة والبيئة المحيطة سائلة أو صلبة أو غازية — مثل اختبار `Molisch`).", "**Agglomeration:** إحدى طرق تقليل طاقة السطح في الجزيئات النانوية. و**Catalyst:** مادة تزيد سرعة التفاعل الكيميائي دون أن تُستهلك أو تتغير كيميائياً. و**Band gap:** الفارق الطاقي بين `valence band` و `conduction band`."], "labels": ["Tunneling vs Classic physics", "Intramolecular (chemical): Ionic, Covalent", "Intermolecular (physical / 3D structure): Ion-ion, Van der Waals, Hydrogen, Hydrophobic", "Surface science | Interface (boundary between two phases)", "Agglomeration | A catalyst | Band gap (valence band vs conduction band)", "Conducting materials (metals): valence & conducting bands overlap → small band gap"], "traps": "انتبه لا تخلط في الإملاء بين **Intra**molecular (داخل الجزيء = كيميائية: 2 فقط) و **Inter**molecular (بين الجزيئات = فيزيائية/ثلاثية الأبعاد: 4 روابط)!", "questions": [{"type": "Classify", "q": "Classify chemical bonds at the nanoscale with full examples.", "a": "1) Intramolecular bonding (chemical interactions — change chemical structure): a) Ionic bonds, b) Covalent bonds. 2) Intermolecular bonding (physical interactions — responsible for 3D structure): a) Ion-ion bonds, b) Van der Waals interactions, c) Hydrogen bonds, d) Hydrophobic interactions."}, {"type": "Define", "q": "Define: Tunneling, Surface science, Interface, Agglomeration, Catalyst, and Band gap.", "a": "Tunneling: penetration of an electron into a classically forbidden energy region. Surface science: branch dealing with chemical, physical & biological properties of surfaces. Interface: boundary between two phases (material & surrounding liquid/solid/gas). Agglomeration: way of reducing surface energy in nanoparticles. Catalyst: increases reaction rate without being consumed or chemically altered. Band gap: energy separation between valence band and conduction band."}], "terms": [29, 33, 34, 35, 36, 37, 38, 39, 40]}, {"slide_num": 17, "unit": 4, "kind": "midterm", "page_label": "ميدتيرم ص 4", "display_title": "مقارنة التوصيل الكهربي: Conductors vs Semiconductors vs Insulators", "image": "slides_images/midterm_04.jpg", "importance": "high", "intro": "آخر صفحة في ملف الميدتيرم (تكملة ص3): مقارنة مباشرة ومضمونة في الميدتيرم والعملي بين الموصلات وأشباه الموصلات والعوازل.", "explanation": ["**1. Conductors (Metals — ص3–4):** تتداخل حزمة التكافؤ والتوصيل (`overlap`) فتكون الـ `band gap` صغيرة جداً، وتكفي الطاقة الحرارية العادية (`thermal energy`) لتحفيز الإلكترونات للانتقال إلى `conduction band`.", "**2. Semiconductors:** فجوة الطاقة قليلة (`a few electron volts`)؛ إذا تجاوز الفولت المطبق (`applied voltage`) طاقة الفجوة، تقفز الإلكترونات من `valence band` إلى `conduction band`.", "**3. Insulators:** فجوة الطاقة كبيرة جداً (`large`) وتحتاج قدراً هائلاً من الجهد الكهربي (`enormous amount of voltage`) لتخطي الحاجز (`threshold`).", "**ملاحظة ربط بالنانو:** الفحم (`bulk carbon`) عازل (`insulator`) لكن في النانو (`fullerenes / carbon nanotubes`) يتحول إلى موصل جيد للكهرباء!"], "labels": ["Conductors: overlap → small band gap → thermal energy is enough", "Semiconductors: band gap is a few electron volts → applied voltage exceeds band gap → electrons jump", "Insulators: large band gaps → require enormous amount of voltage to overcome threshold"], "traps": "لا تنسَ أن تعريف `Conductors` يبدأ في أسفل صفحة 3 ويكتمل في أعلى صفحة 4 (`Thermal energy is enough...`).", "questions": [{"type": "Compare", "q": "Compare Conductors, Semiconductors, and Insulators regarding band gap and electron movement.", "a": "Conductors: valence & conduction bands overlap (small band gap); thermal energy is enough to move electrons. Semiconductors: band gap is a few electron volts; electrons jump when applied voltage exceeds band gap energy. Insulators: band gaps are large and require an enormous amount of voltage to overcome the threshold."}], "terms": [40, 41, 42, 43]}, {"slide_num": 18, "unit": 4, "kind": "practical", "page_label": "عملي ص 14", "display_title": "رسمة النفق الكمومي (Tunneling) وتصنيف الروابط الكيميائية", "image": "slides_images/practical_14.jpg", "importance": "high", "intro": "أول صفحة عملية في الفصل الرابع: الرسمة الشهيرة لمقارنة صعود التل (كلاسيكي) باختراقه (كمومي) + تصنيف الروابط.", "explanation": ["في `Schematic representation of tunneling`: الشخص الذي يدفع الصخرة لأعلى القمة يمثل **`classical physics: climbing the hill`** (يلزمه طاقة أكبر من ارتفاع الحاجز)، بينما الصخرة التي تخترق التل من أسفله مباشرة تمثل **`quantum physics: \"tunnelling\"`** (اختراق الإلكترون لحاجز محظور كلاسيكياً، وهو أساس عمل ميكروسكوب `STM`).", "في النصف السفلي: نص تصنيف `Intramolecular bonding` (Ionic, Covalent) و `Intermolecular bonding` (Ion-ion, Van der Waals, Hydrogen, Hydrophobic)."], "labels": ["Top label: classical physics: climbing the hill", "Center label: quantum physics: \"tunnelling\"", "Caption: Schematic representation of tunneling"], "traps": "في العملي غالباً تُمسح عبارتا `classical physics: climbing the hill` و `quantum physics: \"tunnelling\"` ويُطلب منك كتابتهما وتعريف Tunneling.", "questions": [{"type": "Label (Practical)", "q": "Label the upper path and the lower path in the hill diagram.", "a": "Upper path: classical physics: climbing the hill. Lower path: quantum physics: 'tunnelling'. Caption: Schematic representation of tunneling."}], "terms": [28, 33, 34, 35]}, {"slide_num": 19, "unit": 4, "kind": "practical", "page_label": "عملي ص 15", "display_title": "تزايد مساحة السطح بتقسيم المكعب + تأثير الشكل (Wires vs Disks)", "image": "slides_images/practical_15.jpg", "importance": "high", "intro": "تشرح أهم سبب لظهور الخواص النانوية: تضاعف نسبة السطح إلى الحجم (`surface-to-volume ratio`) وتأثير شكل المادة رغم ثبات الوزن.", "explanation": ["**تقسيم المكعب (الوسط):** عند تقطيع مادة كبيرة (`bulk`) إلى مكعبات نانوية صغيرة، **يظل الحجم الكلي والوزن ثابتين**، لكن **مساحة السطح الكلية تتضاعف هائلاً** (في المحاضرة 4: مكعب طول ضلعه 1m مساحته 6m²، وإذا قُسم لـ 10²⁷ مكعب نانوي تصل مساحته لآلاف الأضعاف). هذا يرفع النشاط الحفزي (`catalytic activity`) والتفاعلية (`chemical reactivity`) والالتصاق (`adhesion`) ويخفض درجة الانصهار (`melting point` لقلة الروابط البينية).", "**تأثير الشكل (`Shape` — أسفل الصفحة):** لنفس الكتلة تماماً، النسبة بين الارتفاع `h` والقطر `d` تغيّر الشكل والمساحة السطحية: إذا كان `h >> d` يعطي **`Cylinders / wires`**، وإذا كان `h = d` أسطوانة قصيرة، وإذا كان `h << d` يعطي **`Disks`**."], "labels": ["Top diagram: Increase of surface area | Schematic drawing showing how surface to volume increases as size is decreased", "Bottom diagram: h >> d (Cylinders / wires) | h = d | h << d (Disks)", "Bottom caption: Shape influences surface area. The ratio between the height (h) and the diameter (d) determines whether a shape is like a wire or a disc"], "traps": "انتبه لاتجاه علامة الأكبر والأصغر في رسمة الشكل: `h >> d` = سلك/أسطوانة طويلة (`Cylinders wires`)، أما `h << d` = قرص مبطط (`Disks`)!", "questions": [{"type": "Label (Practical)", "q": "What shape results when h >> d versus when h << d?", "a": "h >> d gives Cylinders / wires; h << d gives Disks; h = d gives a compact cylinder."}, {"type": "Explain", "q": "Why does the melting point decrease at the nanoscale compared to bulk size?", "a": "Because intermolecular forces/bonds holding the nano-sized particles together are far fewer than in the bulk material."}], "terms": [36, 37]}, {"slide_num": 20, "unit": 4, "kind": "practical", "page_label": "عملي ص 16", "display_title": "طاقة السطح والـ Agglomeration (12γ → 10γ) + الحفز (Bulk vs Nano Catalyst)", "image": "slides_images/practical_16.jpg", "importance": "high", "intro": "نبّهت الدكتورة صراحةً أن رسمة المكعبين A و B و C غالباً تأتي في العملي! ومعها رسمة مقارنة المحفز الكبير بالمحفز النانوي.", "explanation": ["**طاقة السطح والـ `Agglomeration` (أعلى الصفحة):** للمكعب `A` 6 أوجه فطاقته `6γ`، وللمكعب `B` طاقته `6γ`؛ فإذا كانا منفصلين يكون مجموع طاقتهما **`2 × 6γ = 12γ`**. أما إذا تجمعا والتصقا في `C` (`agglomerated`) فيختفي وجه من A ووجه مقابل له من B فتنخفض الطاقة إلى **`10γ`**! ولذلك تميل الجزيئات النانوية بطبيعتها للتجمع (`tendency to agglomerate`) وتنتهي صلاحية مستخلصات النانو (مثل الشاي الأخضر بعد 3 شهور) ما لم نضف **`surfactant`** (مثل `lung surfactant`) أو نعمل لها `immobilization`.", "**1. الحفز (`Catalysis` — أسفل الصفحة):** المحفز (`Bulk catalyst`) له عدد قليل من المواقع النشطة (`Pt`) على سطحه (3 فقط في الرسمة)، أما `Nano-sized catalyst` فمساحته السطحية أكبر بكثير ويحمل مواقع `Pt` عديدة جداً فتتسارع التفاعلات. وفي النانو يمكن استبدال المعادن السامة (`Pt, Pd, Rh`) بالـ **`gold nanoparticles`** النشط وغير السام."], "labels": ["Top diagram: A (6γ) + B (6γ) separated = 12γ → C (agglomerated) = 10γ", "Top caption: The surface energy of two separate cubes is higher than the surface energy of the two cubes agglomerated", "Bottom diagram: Bulk catalyst (few Pt sites) vs Nano-sized catalyst (many Pt sites)"], "traps": "احفظ المعادلة بالحرف: `A = 6γ`, `B = 6γ`, منفصلين = `12γ`, متجمعين (`C`) = `10γ` (وليس 11γ لأن وجهين يختفيان معاً عند التلامس!).", "questions": [{"type": "Calculate / Explain", "q": "Why does the total surface energy drop from 12γ to 10γ when cubes A and B agglomerate into C?", "a": "Each separate cube has 6 faces (6γ + 6γ = 12γ). When they stick together (agglomerate), 2 faces (one from A and one from B) disappear from the surface, leaving 10 faces (10γ)."}, {"type": "Explain", "q": "Why are surfactants added to nanoparticle products (like sunscreens and herbal nano-extracts)?", "a": "Because nanoparticles have a natural tendency to agglomerate to reduce their surface energy; surfactants keep their surfaces separate and prevent agglomeration."}], "terms": [38, 39, 44]}, {"slide_num": 21, "unit": 4, "kind": "practical", "page_label": "عملي ص 17", "display_title": "الكشف النوعي (Detection — Lock & Key) + الخواص الكهربية", "image": "slides_images/practical_17.jpg", "importance": "high", "intro": "رسمة الكشف النوعي بالمستقبلات النانوية (فكرة شرائط التحليل والكروت المعملية) متبوعة بنص تصنيف المواد كهربياً.", "explanation": ["**2. الكشف (`Detection`):** السطح النانوي يحتوي على مواقع استقبال نشطة تعمل مثل **الأقفال (`locks`)** لالتقاط جزيء محدد فقط (**المفتاح `keys`** — الدوائر الحمراء في الرسمة) من وسط خليط (`mixture`) من الجزيئات الأخرى (`specific detection`).", "**تشبيه الدكتورة في المحاضرة 4:** مثل كروت التحاليل (كارت اختبار الحمل)؛ تحويل سطح الكاشف للنانوسايز يرفع المواقع النشطة من 4–5 إلى 40–50 موقعاً فيزيد الحساسية والكمية المنتجة 10 أضعاف!", "النصف السفلي يعيد نص `Electrical properties` (`Conductors`, `Semiconductors`, `Insulators` و `band gap`) الموجود في ص3–4 ميدتيرم."], "labels": ["Arrow: specific detection", "Caption: The specific detection of an analyte within a mixture by 'receptor' sites in a nanomaterial", "Key concept: active sites = 'locks', specific molecules = 'keys'"], "traps": "فرّق بين رسمة `Catalysis` (ص16: مواقع `Pt` تُسرّع التفاعل) ورسمة `Detection` (ص17: مستقبلات صفراء تشبه حرف C تلتقط الدوائر الحمراء فقط بنظام `lock and key`).", "questions": [{"type": "Label / Explain", "q": "Identify the mechanism shown on page 17 and explain the 'lock and key' analogy.", "a": "Specific detection of an analyte within a mixture by 'receptor' sites in a nanomaterial: active sites on the surface act as 'locks' to bind only specific target molecules ('keys')."}], "terms": [45]}, {"slide_num": 22, "unit": 4, "kind": "practical", "page_label": "عملي ص 18", "display_title": "مخطط فجوة الطاقة (Bandgap) + الخواص الضوئية للذهب (MACRO vs NANO 15 nm)", "image": "slides_images/practical_18.jpg", "importance": "high", "intro": "صورتان واضحتان جداً ومحبوبتان في امتحان العملي: مقارنة فجوة الطاقة بالرسم، وتحول لون سبائك الذهب الصفراء إلى سائل أحمر عند 15 nm.", "explanation": ["**مخطط الـ `Bandgap` (أعلى الصفحة):** المحور الرأسي يمثل الطاقة (`Energy`)؛ نرى على اليسار `INSULATOR` (فجوة كبيرة جداً بين الحزمة السفلية والعلوية)، وفي المنتصف `SEMICONDUCTOR` (فجوة متوسطة قليلة)، وعلى اليمين `CONDUCTOR` (الحزمتان متلاصقتان/متداخلتان بلا فجوة).", "**الخواص الضوئية (`B. Optical properties` — أسفل الصفحة):** تقليل حجم المادة يغيّر تشتت الضوء فيغيّر لونها أو شفافيتها (مثل تحول الصن بلوك `TiO₂/ZnO` من طبقة بيضاء عند `200 nm` إلى جل شفاف في النانو). والصورة تُظهر سبائك الذهب `MACRO` (صفراء) تتحول في **`NANO (15 nm)`** إلى سائل أحمر ياقوتي."], "labels": ["Top diagram: Energy (Y-axis) | Bandgap (double arrow) | INSULATOR | SEMICONDUCTOR | CONDUCTOR", "Bottom diagram: MACRO (gold bars) → NANO (15 nm) (ruby red flask)", "Bottom caption: The colour of gold depends on its size"], "traps": "انتبه لترتيب الأعمدة الثلاثة في رسمة Bandgap من اليسار لليمين: `INSULATOR` (أوسع فجوة) ← `SEMICONDUCTOR` (فجوة متوسطة) ← `CONDUCTOR` (تداخل).", "questions": [{"type": "Label (Practical)", "q": "Label the Y-axis, the gap arrow, and the 3 columns from left to right in the electrical diagram.", "a": "Y-axis: Energy; Double arrow: Bandgap; Columns: INSULATOR (left), SEMICONDUCTOR (middle), CONDUCTOR (right)."}, {"type": "Identify", "q": "What size of gold nanoparticles produces the ruby-red color in the optical properties photo?", "a": "15 nm (NANO 15 nm vs MACRO yellow gold)."}], "terms": [40, 41, 42, 43]}, {"slide_num": 23, "unit": 5, "kind": "practical", "page_label": "عملي ص 19", "display_title": "مجهر المسح النفقي (STM): المسافة < 0.1 nm، تشبيه برج إيفل، وإبرة التنجستن", "image": "slides_images/practical_19.jpg", "importance": "high", "intro": "بداية طرق الفحص (`Characterization Methods` — المحاضرة 5): تؤسس لمبدأ دقة مجهر `STM` الذي اخترعه `Binnig` وفريقه (1981، نوبل 1986).", "explanation": ["**مقارنة الميكروسكوبات (من المحاضرة 5):** `Optical microscope` يعمل بالضوء المرئي ويكبّر حتى `2,000×`، و`Electron microscope (SEM / TEM)` يعمل بالأشعة الكهرومغناطيسية ويكبّر حتى `2,000,000×`، لكنهما لا يصوّران الذرات المنفردة؛ لذا اخترع `Binnig` جهازَي `STM` و`AFM`.", "**مبدأ `STM` (ص19):** يمسح السطح سطراً بسطر (`line by line`) بإبرة (`probe`) على مسافة أقل من **`0.1 nm` (`10⁻¹⁰ m`)** دون أن تلمس السطح فعلياً.", "**تشبيه برج إيفل:** إبرة طولها `3 mm` على مسافة `0.1 nm` فوق السطح تُعادل على المستوى الكبير وضع **برج إيفل (`300 m`) على ارتفاع `0.01 mm` فقط فوق المدينة** دون أن يلمسها!", "**إبرة التنجستن (`SEM image of a tungsten tip`):** كلما كان طرف الإبرة أدق وأرفع (حتى عرض **ذرة واحدة** — أو `0.2 nm`) كانت الدقة (`resolution`) أعلى."], "labels": ["Distance between tip and surface: < 0.1 nm (10⁻¹⁰ m) without hitting", "Top caption: Left: 3 mm tip positioned 0.1 nm above the surface; right: macroscopic analogy: a 300 m high Eiffel Tower located 0.01 mm above the city", "Bottom caption: SEM image of a tungsten tip for STM imaging", "Best resolution: probe tip sharpened to one atom"], "traps": "انتبه للرقمين في تشبيه برج إيفل: إبرة `3 mm` على ارتفاع `0.1 nm` تعادل برج إيفل `300 m` على ارتفاع `0.01 mm`!", "questions": [{"type": "Complete / Compare", "q": "What is the maximum magnification of Optical vs Electron microscopes, and who invented STM?", "a": "Optical microscope (visible light): up to 2,000×. Electron microscope (SEM/TEM, electromagnetic radiation): up to 2,000,000×. STM was invented by Binnig and coworkers (1981; Nobel Prize 1986)."}, {"type": "Explain", "q": "How does probe tip sharpness affect STM resolution?", "a": "Sharper probes allow better resolution of surface features; ultimately, a probe tip sharpened to one atom provides the best resolution."}], "terms": [46, 47, 48]}, {"slide_num": 24, "unit": 5, "kind": "practical", "page_label": "عملي ص 20", "display_title": "رسمتا جهاز STM ومنحنى الإشارة (Signal trace) — 15 بياناً مهماً!", "image": "slides_images/practical_20.jpg", "importance": "high", "intro": "من أهم صفحات العملي على الإطلاق: تضم رسمة مكونات جهاز STM بالكامل ورسمة منحنى Signal trace التي شرحتها الدكتورة بالتفصيل في المحاضرة 5.", "explanation": ["**كيف يقرأ الـ STM الذرات (`Signal trace`):** بفضل قرب الإبرة الموصلة (`< 0.1 nm`) من سطح موصّل (`conducting` أو `semiconducting`) في فراغ (`in vacuum`)، يتولد تيار نفقي ضعيف جداً وثابت (`constant tunneling current` بـ `nanoampere`).", "أثناء حركة الإبرة في اتجاه المسح (`Scan direction`)، **ترتفع الإبرة فوق الذرة** وتصنع قوساً لأعلى، **وتنخفض بين الذرتين** لتصنع انخفاضاً، فتُنتج خريطة ثلاثية الأبعاد (`3D profile`) على المستوى الذري.", "**استخدامات STM الستة (المحاضرة 5):** (1) تصوير ذري للأسطح الموصلة وشبه الموصلة، (2) بروفايل `3D`، (3) تحديد الحجم وترابط الجزيئات (`conformation`)، (4) تحريك الذرات المنفردة، (5) إجراء تفاعلات كيميائية، (6) `electronic spectroscopy`.", "**حل مشكلة العينات العازلة (`insulator`) في STM:** تُطلى بطبقة رقيقة جداً من مادة موصّلة كالذهب (`nanogold`)، أو يُستبدل الجهاز بـ `AFM`."], "labels": ["Top diagram (Schematic representation of STM scanning over a surface): Control voltages for piezotube | Piezoelectric tube with electrodes | Tunneling current amplifier | Distance control and scanning unit | Data processing and display | Tip | Sample | Tunneling voltage | d", "Bottom diagram (Schematic representation of the signal trace as a tip of an STM probe scans a surface): Scan direction | Probe tip | Signal trace | d | Tunneling current | Specimen surface"], "traps": "⚠️ احفظ **الـ 6 بيانات** في الرسمة السفلية والـ **9 بيانات** في الرسمة العلوية — خاصةً `Piezoelectric tube with electrodes` و `Tunneling current amplifier` و `Signal trace` و `Specimen surface`!", "questions": [{"type": "Label (Practical)", "q": "List the 6 labels on the STM signal trace diagram (bottom of page 20).", "a": "Scan direction | Probe tip | Signal trace | d | Tunneling current | Specimen surface."}, {"type": "Explain", "q": "Why must STM operate in vacuum and on conducting/semiconducting samples? What if the sample is an insulator?", "a": "Because STM relies on a tiny constant tunneling current (nanoampere) of electrons moving across the <0.1 nm gap; air molecules would obstruct electron flow and insulators cannot conduct the current. An insulator must be coated with a very thin conductive layer like gold (or imaged with AFM instead)."}], "terms": [47, 48, 49]}, {"slide_num": 25, "unit": 5, "kind": "practical", "page_label": "عملي ص 21", "display_title": "مجهر القوة الذرية (AFM) ومبدأ عمله + طرق التصنيع (Top-down vs Bottom-up)", "image": "slides_images/practical_21.jpg", "importance": "high", "intro": "آخر صفحة في كتاب العملي: رسمة مبدأ عمل AFM ذات الخمس بيانات الواضحة (مضمونة جداً في العملي!) + ملخص طرق التصنيع من المحاضرة 5.", "explanation": ["**مبدأ عمل `AFM` (`Atomic force microscope`):** لا يقيس `tunnel current` بل يقيس **القوى** (`attractive` أو `repulsive interaction forces`) بين السن (`Tip`) المثبّت على ذراع مرنة (`Cantilever Spring`) وسطح العينة (`Sample`). يسقط شعاع ليزر من `Laser Diode` على ظهر الذراع وينعكس على مستقبل `Position-sensitive Photodetector` لقياس انحناء الذراع بدقة ذرية.", "**مميزات `AFM` مقارنة بـ `STM` (سؤال Compare مهم جداً):** لا يشترط سطحاً موصلاً (`does not require conductive surface`)؛ لذا فهو مثالي للعينات **العازلة والحيوية (`biological samples` مثل `DNA` والبروتينات)**، ويعمل في **الهواء** أو **السوائل (`liquid environment`)** وليس فقط في الفراغ، كما يمكنه **الكتابة/الحفر (`scratching`) والختم بالحبر (`nanometer stamp`)** على مقياس النانو!", "**طرق التصنيع (`Fabrication Methods` — الفصل 6 في المحاضرة 5):**\n- **`Top-down`:** من الكبير للصغير (طحن وتكسير الـ `bulk material` حتى تصل للـ `nanosize`).\n- **`Bottom-up`:** من الصغير للكبير (رصّ وترتيب الذرات ذرة بذرة لبناء `thin nano coat` كالـ `anodizing`).\n- **الاحتياطات (`Precautions`):** التحكم الدقيق في طاقة شعاع الإلكترون/التيار + بيئة معقمة تماماً خالية من الغبار والملوثات (`clean room laboratories / sterile containers`)."], "labels": ["Caption: Operation principle of an AFM source", "5 Labels on diagram: 1) Laser Diode | 2) Position-sensitive Photodetector | 3) Cantilever Spring | 4) Tip | 5) Sample"], "traps": "لا تخلط بين جهة `Laser Diode` (أعلى اليمين — مصدر الليزر) و `Position-sensitive Photodetector` (أعلى اليسار — مستقبل الليزر المنعكس)! ولاحظ وجود `Cantilever Spring` فقط في AFM وليس في STM.", "questions": [{"type": "Label (Practical)", "q": "Name the 5 parts labeled in the 'Operation principle of an AFM source' diagram.", "a": "1) Laser Diode, 2) Position-sensitive Photodetector, 3) Cantilever Spring, 4) Tip, 5) Sample."}, {"type": "Compare", "q": "Compare STM and AFM (principle, sample type, environment, special capability).", "a": "STM: measures constant tunneling current (nanoampere); requires conducting/semiconducting sample (or gold-coated insulator); works in vacuum; can move atoms & induce chemical reactions. AFM: measures attractive/repulsive interaction forces via laser + cantilever; works on insulating & biological samples (DNA/proteins); works in air or liquid; can also scratch/write with ink (nanometer stamp)."}, {"type": "Compare", "q": "Differentiate between Top-down and Bottom-up fabrication methods.", "a": "Top-down: breaking/grinding bulk material down into nano-sized particles. Bottom-up: building nanomaterials atom by atom (e.g., thin protective nano-coating). Both require strict control of energy/conditions and clean room (sterile, dust-free) environments."}], "terms": [50, 51, 52, 53]}], "glossary": [{"term": "Nano", "ar": "قزم (حجم بالغ الصغر)", "def": "Greek word meaning 'dwarf'; 1 nm = 10⁻⁹ m (one billionth of a meter).", "slide": 1}, {"term": "Nanoscience", "ar": "علم النانو", "def": "Study of phenomena and manipulation of materials at atomic, molecular and macromolecular scales where properties differ significantly from bulk.", "slide": 1}, {"term": "Nanotechnology", "ar": "تكنولوجيا النانو", "def": "Treatment of individual atoms, molecules, or compounds into structures to produce materials and devices with special properties.", "slide": 1}, {"term": "Nanotechnologies", "ar": "تقنيات النانو (الجمع)", "def": "Design, characterization, production and application of structures, devices and systems by controlling shape and size at the nanometer scale.", "slide": 1}, {"term": "Nanometer scale", "ar": "مقياس النانومتر", "def": "Defined as 1 to 100 nm (larger than single atoms, smaller than bacteria/cells).", "slide": 1}, {"term": "Nanomaterial", "ar": "مادة نانوية", "def": "An object that has at least one dimension in the nanometer scale (approximately 1 to 100 nm).", "slide": 1}, {"term": "3D / 2D / 1D Nanomaterials", "ar": "تصنيف الأبعاد النانوية", "def": "3D (<100 nm): quantum dots, nanoparticles, nanorings; 2D: nanotubes, nanofibers, nanowires; 1D: thin films, layers, coatings.", "slide": 2}, {"term": "Quantum dots", "ar": "النقاط الكمومية", "def": "Nanomaterials with all three dimensions < 100 nm.", "slide": 2}, {"term": "Thin films & Coatings", "ar": "الأغشية الرقيقة والطلاءات", "def": "Nanomaterials with only one dimension (thickness) < 100 nm.", "slide": 2}, {"term": "Interdisciplinary science", "ar": "علم متداخل التخصصات", "def": "Nanoscience integrates horizontally across Chemistry, Biology, Physics, Molecular biology, Engineering, Surface science & Biotechnology.", "slide": 3}, {"term": "Non-intentionally-made", "ar": "مواد نانوية غير مقصودة", "def": "Natural (proteins, viruses, volcanic eruptions) or unintentional human byproducts (diesel combustion).", "slide": 11}, {"term": "Intentionally-made", "ar": "مواد نانوية مصنّعة بقصد", "def": "Nanomaterials produced through a defined fabrication process (scope of nanotechnology).", "slide": 11}, {"term": "Clay swelling", "ar": "انتفاش الطين", "def": "Expansion of clay silica layers when hydrated cations attract water molecules between layers.", "slide": 5}, {"term": "Natural colloids", "ar": "الغرويات الطبيعية", "def": "Colloidal solutions (1–100 nm) such as blood, milk, fog, and gelatin that scatter light.", "slide": 5}, {"term": "Keratin & Cysteine", "ar": "الكيراتين والسيستين", "def": "Structural protein with cysteine forming strong disulphide bonds; human hair ~14% cysteine, nails/hooves higher for rigidity.", "slide": 6}, {"term": "Collagen & Glycine", "ar": "الكولاجين والجلايسين", "def": "Flexible triple-helix structural protein rich in glycine (skin & bone elasticity).", "slide": 6}, {"term": "Fibroin (Spider silk)", "ar": "فايبروين (حرير العنكبوت)", "def": "Silk protein organized at nanoscale (semi-amorphous + beta-sheet nanocrystals), ~5× stronger than steel of same weight.", "slide": 7}, {"term": "Hydroxyapatite crystals", "ar": "بلورات هيدروكسي أباتيت", "def": "Calcium-phosphate mineral nanocrystals (2–4 nm thick, staggered at 67 nm) giving bone its strength alongside collagen.", "slide": 8}, {"term": "Iridescence", "ar": "التلألؤ اللوني بتغير الزاوية", "def": "Shift in color of an object when observed at different angles (e.g., Opal, Morpho rhetenor butterfly).", "slide": 11}, {"term": "Morpho rhetenor", "ar": "فراشة مورفو ريتينور", "def": "Blue iridescent butterfly whose wings consist of scales → ridges/photonic crystal → setae (fir trees).", "slide": 9}, {"term": "Super-hydrophobic (Lotus)", "ar": "طارد فائق للماء (اللوتس)", "def": "Self-cleaning lotus leaf property caused by (1) wax crystals and (2) rough surfaces of epidermal cells.", "slide": 9}, {"term": "Scansors / Setae / Spatulae", "ar": "حواف وشعيرات وملاقط قدم البرص", "def": "Hierarchical nanostructures on geckos' feet enabling ceiling climbing and self-cleaning.", "slide": 10}, {"term": "Purple of Cassius", "ar": "أرجواني كاسيوس", "def": "A colloidal mixture of gold nanoparticles and tin dioxide in glass.", "slide": 11}, {"term": "Mie theory", "ar": "نظرية مي", "def": "Mathematical treatment of light scattering (Gustav Mie) describing relationship between colloid-sized metals and optical properties of solutions.", "slide": 11}, {"term": "GMR effect", "ar": "المقاومة المغناطيسية العملاقة", "def": "Giant magneto-resistance (1988): electrical resistance of very thin magnetic/non-magnetic metal layers changes greatly in an applied magnetic field.", "slide": 11}, {"term": "Anodizing", "ar": "الأنودة (طلاء الأكسيد الواقي)", "def": "Depositing a thin protective oxide layer on the aluminum surface to protect against corrosion.", "slide": 11}, {"term": "Fullerenes (C60 / Buckyball)", "ar": "الفوليرين (كرة الكربون C60)", "def": "Molecule of 60 carbon atoms assembled like a football / geodesic dome (named after Buckminster Fuller).", "slide": 11}, {"term": "Liquid crystal", "ar": "البلورات السائلة", "def": "4th state of matter between liquid and solid sharing properties of both (cholesterol 145.5°C / 178.5°C); used in mobile phone displays.", "slide": 11}, {"term": "Quantum mechanics", "ar": "ميكانيكا الكم", "def": "Scientific model developed for describing the motion and energy of atoms and electrons.", "slide": 11}, {"term": "Lycurgus cup", "ar": "كأس الملك ليكورجوس", "def": "5th-century Roman glass cup: green (outside light), ruby-red + purple King (inside light); Ag 66.2%, Au 31.2%, Cu 2.6% (<100 nm).", "slide": 12}, {"term": "Famille rose", "ar": "خزف فاميل روز الصيني", "def": "Chinese porcelain containing gold nanoparticles 20–60 nm in size.", "slide": 13}, {"term": "Metal colloid (Faraday)", "ar": "الغروي المعدني (فاراداي)", "def": "Nano-sized gold dispersed in fluid changing color by size (5, 50, 100, 200 nm) or turning blue when salt is added.", "slide": 14}, {"term": "Moore's Law", "ar": "قانون مور", "def": "Intel founder Gordon Moore (1965) predicted integrated microchip transistors double every 18 months (today 50 Billion on 2 nm chip).", "slide": 14}, {"term": "Tunneling", "ar": "النفق الكمومي", "def": "Penetration of an electron into an energy region that is classically forbidden (basis of STM).", "slide": 16}, {"term": "Intramolecular bonding", "ar": "الروابط داخل الجزيء (كيميائية)", "def": "Chemical interactions changing molecular structure: Ionic bonds and Covalent bonds.", "slide": 16}, {"term": "Intermolecular bonding", "ar": "الروابط بين الجزيئات (فيزيائية)", "def": "Physical interactions responsible for 3D structure without changing chemical formula: Ion-ion, Van der Waals, Hydrogen, Hydrophobic.", "slide": 16}, {"term": "Surface science", "ar": "علم السطح", "def": "Branch of science dealing with the chemical, physical and biological properties of surfaces.", "slide": 16}, {"term": "Interface", "ar": "السطح الفاصل بين طورين", "def": "Boundary between two phases: the material and the surrounding environment (liquid, solid, or gas).", "slide": 16}, {"term": "Agglomeration", "ar": "التكتل / التجمع", "def": "One of the ways of reducing surface energy in nanoparticles (e.g., two cubes drop from 12γ to 10γ).", "slide": 16}, {"term": "Catalyst", "ar": "الحفّاز", "def": "Substance that increases a chemical reaction rate without being consumed or chemically altered.", "slide": 16}, {"term": "Band gap", "ar": "فجوة الطاقة", "def": "Energy separation between the valence band and the conduction band.", "slide": 16}, {"term": "Conductors", "ar": "الموصلات (المعادن)", "def": "Valence and conduction bands overlap (small band gap); thermal energy suffices to move electrons.", "slide": 17}, {"term": "Semiconductors", "ar": "أشباه الموصلات", "def": "Band gap is a few electron volts; electrons jump when applied voltage exceeds band gap energy.", "slide": 17}, {"term": "Insulators", "ar": "المواد العازلة", "def": "Band gaps are large and require an enormous amount of voltage to overcome the threshold.", "slide": 17}, {"term": "Surfactant", "ar": "عامل خافض للتوتر السطحي", "def": "Added to nanoparticles (like lung surfactant in alveoli) to keep surfaces separate and prevent agglomeration.", "slide": 20}, {"term": "Specific detection (Lock & Key)", "ar": "الكشف النوعي (القفل والمفتاح)", "def": "Receptor active sites ('locks') on a nanomaterial bind only specific analyte molecules ('keys') within a mixture.", "slide": 21}, {"term": "Optical vs Electron Microscope", "ar": "المجهر الضوئي مقابل الإلكتروني", "def": "Optical uses visible light (up to 2,000×); Electron (SEM/TEM) uses electromagnetic radiation (up to 2,000,000×).", "slide": 23}, {"term": "STM (Scanning Tunneling Microscope)", "ar": "مجهر المسح النفقي", "def": "Invented by Binnig (1981, Nobel 1986); scans <0.1 nm above conducting/semiconducting surfaces in vacuum using constant tunneling current.", "slide": 24}, {"term": "Signal trace", "ar": "منحنى إشارة المسح", "def": "STM output curve that rises over an atom and drops between two atoms to produce a 3D atomic profile.", "slide": 24}, {"term": "Piezoelectric tube", "ar": "الأنبوب الكهرضغطي", "def": "Precision STM actuator controlled by voltages to scan the tungsten tip across the specimen.", "slide": 24}, {"term": "AFM (Atomic Force Microscope)", "ar": "مجهر القوة الذرية", "def": "Measures attractive/repulsive forces between tip and sample; works on insulating/biological samples in air or liquid and can scratch/write at nanoscale.", "slide": 25}, {"term": "Cantilever Spring & Laser Diode", "ar": "الذراع المرنة وثنائي الليزر (AFM)", "def": "AFM optical detection assembly: Laser Diode bounces off Cantilever Spring onto a Position-sensitive Photodetector.", "slide": 25}, {"term": "Top-down vs Bottom-up", "ar": "التصنيع من أعلى لأسفل ومن أسفل لأعلى", "def": "Top-down grinds bulk to nanosize; Bottom-up builds nanostructures atom by atom (both require clean room laboratories).", "slide": 25}, {"term": "Carbon nanotubes", "ar": "أنابيب الكربون النانوية", "def": "Nano-arranged carbon tubes that are 100× stronger than steel yet 6× lighter, and conduct electricity unlike bulk coal.", "slide": 17}], "mcqs": [[1, "The prefix 'nano' originates from a Greek word meaning:", ["Dwarf", "Atom", "Crystal", "Light"], "في ص1 ميدتيرم والمحاضرة 1: كلمة nano أصلها يوناني ومعناها قزم (dwarf) أي حجم صغير جداً."], [1, "The nanometer scale is officially defined as:", ["1 to 100 nm", "0.01 to 1 nm", "100 to 1000 nm", "1 to 1000 nm"], "مقياس النانو من 1 إلى 100 نانومتر؛ وأكبر من 100 nm لا يعطي الخواص النانوية المطلوبة."], [1, "A 'Nanomaterial' is defined as an object that has:", ["At least one dimension in the 1–100 nm scale", "All three dimensions strictly under 1 nm", "Only electrical conductivity at room temperature", "A size larger than bacteria"], "يكفي وجود بُعد واحد على الأقل (at least one dimension) بين 1 و100 nm كما في thin films."], [1, "Which term specifically refers to 'design, characterization, production and application' at the nanometer scale?", ["Nanotechnologies", "Nanoscience", "Quantum mechanics", "Surface science"], "في ص1 ميدتيرم: Nanotechnologies (بالجمع) تعني الخطوات الأربع: design, characterization, production, application."], [2, "One nanometer (1 nm) is approximately equal to:", ["3.5 gold atoms", "35 gold atoms", "100 gold atoms", "0.35 gold atoms"], "في عملي ص1 والمحاضرة 1: 1 nm = 3.5 gold atoms (أو 8 ذرات هيدروجين أو جزيء جلوكوز واحد)."], [2, "Which of the following nanomaterials has ONLY ONE dimension < 100 nm?", ["Thin films, layers and coatings", "Quantum dots and nano-rings", "Nano-tubes and nano-wires", "Microcapsules and nanoparticles"], "جدول ص1 عملي: Thin films/layers/coatings لها بُعد واحد فقط أقل من 100 nm (وهو السُمك)."], [2, "Nano-tubes, nano-fibers, and nano-wires have how many dimensions < 100 nm?", ["Two dimensions", "One dimension", "All three dimensions", "Zero dimensions"], "في ص1 عملي: العرض والارتفاع أقل من 100 nm بينما الطول كبير جداً."], [2, "On the macro-to-atom scale (1–100 nm), which object is LARGER than the nanoscale?", ["Bacteria (1000 nm)", "Glucose (1 nm)", "Antibody (10 nm)", "Virus (100 nm)"], "في ص1 عملي: البكتيريا 1000 nm والخلية السرطانية 10,000 nm أكبر من مدى النانو (1–100 nm)."], [3, "What is the approximate width of a DNA molecule?", ["1–2 nm", "45 nm", "80,000 nm", "1,000,000 nm"], "ص2 عملي: DNA = 1–2 nm، معالج 2009 = 45 nm، شعرة الإنسان = 80,000 nm، رأس الدبوس = 1,000,000 nm."], [3, "Nanoscience is described in the practical notes as a:", ["Horizontal-integrating interdisciplinary science", "Vertical industrial sector only", "Classical mechanical branch", "Single isolated chemistry field"], "ص2 عملي: Nanoscience = horizontal-integrating interdisciplinary science، بينما Nanotechnologies = vertical industrial sectors."], [11, "Nanoparticles produced from volcanic eruptions and diesel combustion are classified as:", ["Non-intentionally-made nanomaterials", "Intentionally-made nanomaterials", "Bottom-up nanodevices", "Liquid crystals"], "ص2 ميدتيرم: البراكين والبروتينات والفيروسات وعادم الديزل كلها Non-intentionally-made."], [5, "Which type of solution has a particle size between 1 and 100 nm?", ["Colloidal solution", "True solution", "Suspension", "Super-saturated bulk"], "ص4 عملي: True solution < 1 nm، Colloidal solution = 1–100 nm، Suspension > 100 nm."], [5, "Clay swelling occurs because water molecules surround the ____ between silica layers, expanding the layers.", ["Cations (hydrated cations)", "Gold nanoparticles", "Wax crystals", "Disulphide bonds"], "ص4 عملي والمحاضرة 2: الكاتيونات بين طبقات السيليكا تجذب الماء (Hydrated cations) فتتمدد الطبقات."], [6, "Why are nails and hooves more rigid than human hair?", ["They have a higher percentage of cysteine (forming strong disulphide bonds) than hair (~14%)", "They contain more glycine triple-helices", "They are made of fibroin beta-sheets", "They contain silica spheres"], "ص5 عملي: شعر الإنسان يحتوي ~14% cysteins بينما الأظافر والحوافر والمخالب أعلى فتزيد روابط disulphide والصلابة."], [7, "Spider silk is about ____ times stronger than steel of the same weight due to the protein ____.", ["5 times / fibroin", "100 times / keratin", "50 times / collagen", "2 times / casein"], "ص6 عملي: حرير العنكبوت أقوى 5 مرات من الصلب بنفس الوزن بفضل بروتين fibroin وتنظيمه النانوي."], [8, "In the staggered bone composite nanostructure, calcium-phosphate particles repeat at a staggered interval of:", ["67 nm", "1.5 nm", "300 nm", "10 µm"], "ص7 عملي والمحاضرة 2: مسافة التزحزح 67 nm، وسُمك بلورات الكالسيوم فوسفات 2–4 nm، وطول الكولاجين 300 nm."], [9, "The shift in color of an object when observed at different angles (as in opals and Morpho rhetenor) is called:", ["Iridescence", "Agglomeration", "Anodizing", "Tunneling"], "ص2 ميدتيرم وص7–8 عملي: Iridescence = تغير اللون بتغير زاوية النظر."], [9, "The super-hydrophobic self-cleaning property of lotus leaves is due to:", ["Wax crystals and rough surfaces of epidermal cells", "Smooth glossy epidermal surfaces", "High cysteine disulphide content", "Hydrated silica cations"], "ص8 عملي: سببان صريحان: Wax crystals (water-repellent) + Rough surfaces of epidermal cells."], [10, "In geckos' feet, each small ridge (scansor) contains arrays of setae, which branch into fine tips called:", ["Spatulae", "Fibroins", "Photonic crystals", "Cations"], "ص9 عملي: التسلسل الكامل: Gecko → Scansors → setae → Seta → spatulae."], [12, "When illuminated from the INSIDE, the 5th-century Lycurgus cup appears:", ["Ruby-red, except the King who looks purple", "Completely green", "Blue with yellow borders", "Transparent white"], "ص10 عملي: من الخارج = أخضر، من الداخل = أحمر ياقوتي والملك بنفسجي (Ag 66.2%, Au 31.2%, Cu 2.6%)."], [13, "The 'purple of Cassius' is a colloidal mixture of:", ["Gold nanoparticles and tin dioxide in glass", "Silver and copper in porcelain", "Zinc oxide and titanium dioxide in gel", "Carbon C60 and aluminum oxide"], "ص2 ميدتيرم وص11 عملي: gold nanoparticles + tin dioxide in glass."], [13, "Chinese porcelain known as 'Famille rose' owes its colors to gold nanoparticles of size:", ["20–60 nm", "1–2 nm", "100–200 nm", "500 nm"], "ص11 عملي والمحاضرة 3: Famille rose يحتوي جزيئات ذهب مقاسها 20–60 nm."], [14, "According to the doctor's explicit correction of the textbook typo, an IBM 2 nm microchip today contains about:", ["50 Billion transistors", "50 Million transistors", "2,000 transistors", "30 transistors"], "المحاضرة 1 و3 وص2 عملي: 50 Billion (مليار) ترانزستور، و50 million في ص12 عملي خطأ مطبعي!"], [11, "Which theory is a mathematical treatment of light scattering relating colloid-sized metals to solution optical properties?", ["Mie theory", "Moore's Law", "GMR effect", "Classic physics"], "ص2 ميدتيرم والمحاضرة 3: Gustav Mie وضع معادلة Mie theory."], [11, "Depositing a thin protective oxide layer on an aluminum surface is defined as:", ["Anodizing", "Agglomeration", "Tunneling", "Iridescence"], "ص2 ميدتيرم والمحاضرة 3: Anodizing = ترسيب طبقة أكسيد واقية رقيقة على سطح الألومنيوم."], [15, "Fullerenes (buckyballs) consist of how many carbon atoms assembled like a football?", ["60 carbon atoms (C60)", "12 carbon atoms (C12)", "100 carbon atoms (C100)", "6 carbon atoms (C6)"], "ص2 ميدتيرم وص13 عملي: C60 (60 ذرة كربون تشبه كرة القدم والـ Geodesic dome)."], [16, "Which of the following is an INTRAMOLECULAR (chemical) bond?", ["Covalent bond", "Hydrogen bond", "Van der Waals interaction", "Hydrophobic interaction"], "ص3 ميدتيرم: Intramolecular تشمل Ionic و Covalent فقط؛ أما الباقي فـ Intermolecular (فيزيائية)."], [20, "Two separate cubes A (6γ) and B (6γ) have total surface energy 12γ. When agglomerated into C, total surface energy becomes:", ["10γ", "12γ", "14γ", "6γ"], "ص16 عملي: عند التصاق A و B يختفي وجهان (وجه من كل مكعب) فتقل الطاقة السطحية من 12γ إلى 10γ."], [17, "In conducting materials like metals, the valence band and conduction band:", ["Overlap (very small band gap), so thermal energy moves electrons", "Have an enormous band gap requiring high voltage", "Have a band gap of a few electron volts", "Never allow electron motion"], "ص3–4 ميدتيرم وص18 عملي: في الموصلات تتداخل الحزمتان وتكفي الطاقة الحرارية."], [25, "Which microscope measures attractive/repulsive forces (not tunnel current) and can image insulating biological samples like DNA in air or liquid?", ["Atomic Force Microscope (AFM)", "Scanning Tunneling Microscope (STM)", "Optical Light Microscope", "Transmission Electron Microscope (TEM)"], "ص21 عملي والمحاضرة 5: AFM يقيس القوى ولا يشترط سطحاً موصلاً فيعمل مع DNA والبروتينات في الهواء والسائل."]], "essays": [[1, "Define: Nanoscience, Nanotechnology, Nanotechnologies, Nanometer scale, and Nanomaterial.", ["Nanoscience: study of phenomena & manipulation at atomic/molecular scale where properties differ significantly from bulk.", "Nanotechnology: treatment of individual atoms, molecules, or compounds into structures to produce materials/devices with special properties.", "Nanotechnologies: design, characterization, production and application by controlling shape & size at nanometer scale.", "Nanometer scale: 1 to 100 nm | Nanomaterial: at least one dimension in 1–100 nm."]], [11, "Compare Non-intentionally-made and Intentionally-made nanomaterials with examples.", ["Non-intentionally-made: naturally belonging to environment (proteins, viruses, volcanic eruptions) OR unintentional human byproducts (diesel combustion).", "Intentionally-made: produced through a defined fabrication process (e.g., nanogold, microchips — true domain of nanotechnology)."]], [16, "Classify chemical bonds at the nanoscale (Intramolecular vs Intermolecular) with examples.", ["1) Intramolecular bonding (chemical interactions — involve changes in chemical structure): a) Ionic bonds, b) Covalent bonds.", "2) Intermolecular bonding (physical interactions — responsible for 3D structure without changing chemical structure): a) Ion-ion bonds, b) Van der Waals interactions, c) Hydrogen bonds, d) Hydrophobic interactions."]], [17, "Compare Conductors, Semiconductors, and Insulators based on Band Gap.", ["Band gap = energy separation between valence band and conduction band.", "Conductors (metals): bands overlap → small band gap → thermal energy stimulates electrons to conduction band.", "Semiconductors: band gap is a few electron volts → applied voltage exceeding band gap makes electrons jump.", "Insulators: large band gaps → require enormous amount of voltage to overcome threshold."]], [18, "Compare Classical Physics and Quantum Tunneling.", ["Classic physics: a body can pass a potential barrier only if it has enough energy to 'jump' over it (climbing the hill).", "Tunneling (quantum physics): penetration of an electron into an energy region that is classically forbidden (basis of STM)."]], [25, "Compare Scanning Tunneling Microscope (STM) and Atomic Force Microscope (AFM).", ["Principle: STM measures constant tunneling current (nanoampere) across <0.1 nm gap; AFM measures attractive/repulsive interaction forces via cantilever + laser diode + photodetector.", "Sample: STM requires conducting or semiconducting sample (insulator needs thin gold coat); AFM works on insulators & biological samples (DNA, proteins).", "Environment: STM works in vacuum; AFM works in air or liquid environment.", "Extra uses: STM moves individual atoms & induces chemical reactions; AFM can scratch/write with ink (nanometer stamp)."]], [25, "Compare Top-down and Bottom-up fabrication methods and mention key fabrication precautions.", ["Top-down: reducing/grinding bulk material down to nano-size.", "Bottom-up: assembling nanomaterials atom by atom (e.g., thin protective nano-coating).", "Precautions: strict control of fabrication conditions (electron beam energy / electric current) + sterile, dust-free environment (vacuum / clean room laboratories)."]], [9, "Explain: (a) Why lotus leaves remain self-cleaning; (b) Why geckos walk on ceilings and stay clean on dirt.", ["Lotus leaves: super-hydrophobic due to (1) wax crystals (water-repellent layer) and (2) rough surfaces of epidermal cells → water droplets stay spherical and roll dirt off.", "Gecko feet: hierarchical scansors → setae → spatulae enormously increase surface area relative to body weight (resisting gravity) and make a rough surface preventing dirt from sticking."]], [7, "Explain: (a) Why spider silk is 5× stronger than steel; (b) Why older bones break more easily.", ["Spider silk: fibroin protein + supramolecular nanoscale organization (semi-amorphous domain + beta-sheet nanocrystals).", "Older bones: collagen loses elasticity with age while mineral ratio increases (more mineralized) → stiffer and breaks more easily."]], [12, "Explain the color phenomenon of the Lycurgus cup and give its nanoparticle composition.", ["Illuminated from outside → appears green. Illuminated from inside → appears ruby-red except the King (purple).", "SEM (1990) revealed <100 nm metal nanoparticles embedded in glass: Silver (66.2%), Gold (31.2%), Copper (2.6%)."]], [20, "Explain why nanoparticles tend to agglomerate and how we prevent agglomeration.", ["Agglomeration reduces total surface energy (e.g., two separate cubes 6γ + 6γ = 12γ drop to 10γ when agglomerated).", "Prevention: adding surfactants (keeps surfaces separated, like lung surfactant), immobilization on solid support, or dispersion in a matrix."]], [15, "Define Fullerenes, Liquid Crystals, Mie Theory, GMR Effect, and Anodizing.", ["Fullerenes: buckyball of 60 carbon atoms (C60) shaped like a football/geodesic dome.", "Liquid crystals: 4th state between liquid & solid (cholesterol 145.5°C & 178.5°C); used in mobile displays.", "Mie theory: mathematical treatment of light scattering linking colloid-sized metals to solution optical properties.", "GMR effect: electrical resistance of very thin magnetic/non-magnetic metal layers changes greatly in applied magnetic field.", "Anodizing: depositing a thin protective oxide layer on aluminum surface."]]], "exam_slides": [[2, [["اكتب علاقة النانومتر بذرات الذهب (أعلى الصورة) وصنّف الأبعاد الثلاثة في الجدول.", "1 nm = 3.5 gold atoms. الجدول: 3D (<100 nm): nanoparticles, quantum dots, nano-shells, nano-rings, microcapsules | 2D: nano-tubes, nano-fibers, nano-wires | 1D: thin films, layers, coatings."], ["على سُلّم الأحجام بالأسفل، اذكر المواد الواقعة داخل نطاق 1–100 nm وأيهما أكبر من النانو: Virus أم Bacteria؟", "داخل 1–100 nm: Glucose (1), Antibody (10), Virus (100) + Nanodevices (Nanopores, Dendrimers, Nanotubes, Quantum dots, Nanoshels). البكتيريا (1000 nm) أكبر من مقياس النانو."]]], [5, [["سمِّ البيانات الممسوحة في رسمتي الطين (Clays Layered structure & Clay swelling).", "الرسمة الأولى: Silica layers و Cation. الرسمة الثانية: Hydrated cations and Expansion of layers (Clay swelling)."], ["اكتب المقاسات الثلاثة في Types of Solutions أسفل الصورة.", "True solution (Size < 1 nm) | Colloidal solution (Size 1–100 nm) | Suspension (Size > 100 nm)."]]], [7, [["ما اسم البروتين الموجود في حرير العنكبوت وماذا يمثل A و B في الرسمة الوسطى؟", "البروتين: fibroin (أقوى 5 مرات من الصلب بنفس الوزن). A = semi-amorphous domain، و B = beta-sheet nanocrystal."], ["اذكر مستويات تركيب العظم الأربعة بالأسفل ومكونَي مستوى الـ 5 nm.", "Ultra-structure (5 mm) → Micro-structure (10 µm) → Nano-structure (500 nm) → Composition (5 nm): Collagen fibrils & Hydroxyapatite crystals."]]], [8, [["فرّق بين نوعي العظم في صورة Femoral head واذكر مسافة التزحزح في الرسمة الوسطى.", "القشرة الخارجية: cortical bone (>2 mm)، والداخل الإسفنجي: cancellous bone (>4 mm / ~50 µm). مسافة التزحزح: 67 nm (سُمك calcium-phosphate = 2–4 nm، طول collagen = 300 nm)."], ["ما اسم الحجر بالأسفل وما الظاهرة الضوئية التي يسببها؟", "Opal nanostructure (كرات سيليكا مرتبة) — ويسبب ظاهرة Iridescence."]]], [9, [["اكتب التسلسل الرباعي لتركيب جناح فراشة Morpho rhetenor.", "Morpho rhetenor → scales → photonic crystal → setae (fir trees)."], ["ما سببا خاصية super-hydrophobic في أوراق اللوتس؟ واكتب الـ 3 بيانات في الرسمة (d).", "السببان: (1) Wax crystals (water-repellent layer)، (2) Rough surfaces of epidermal cells. البيانات في (d): Debris | Wax crystals | Epidermal cell micro-structure of lotus leaf."]]], [10, [["قارن بين الرسمتين أعلى الصفحة (Smooth surface vs Self-cleaning rough surface).", "في Smooth surface يثبت التراب وتنزلق القطرة دونه؛ وفي Self-cleaning rough surface تحتفظ القطرة بكرويتها وتلتقط التراب وتنظف السطح."], ["اكتب الـ 5 بيانات على تسلسل قدم البرص بالترتيب.", "Gecko → Scansors (small ridges / Adhesive Lamellae) → setae (75 µm) → Seta (20 µm) → spatulae (1 µm)."]]], [12, [["ما اسم هذا الكأس؟ وكيف يتغير لونه حسب جهة الإضاءة؟", "Lycurgus cup (القرن الخامس — المتحف البريطاني). من الخارج: green. من الداخل: ruby-red ما عدا الملك فيظهر purple."], ["ما نسب المعادن النانوية الثلاثة المكتشفة فيه بتحليل SEM سنة 1990؟", "Silver (66.2%), Gold (31.2%), Copper (2.6%) — حجمها حتى 100 nm."]]], [20, [["احسب طاقة السطح للمكعبين A و B منفصلين مقابل C متجمعين، وسمِّ الظاهرة.", "A = 6γ، B = 6γ، منفصلين = 2×6γ = 12γ؛ وعند التجمع (Agglomeration) في C تصبح 10γ لاختفاء وجهين متلامسين."], ["قارن بين الرسمتين بالأسفل في Catalysis واذكر كيف نُحسّن الأمان في النانو.", "Bulk catalyst له مواقع Pt نشطة قليلة، بينما Nano-sized catalyst له مواقع نشطة كثيرة جداً لزيادة السطح؛ ويمكن استبدال Pt/Pd السامين بـ nanogold غير السام."]]], [22, [["اكتب كل البيانات على مخطط فجوة الطاقة (المحور الرأسي + السهم + الأعمدة الثلاثة من اليسار لليمين).", "المحور: Energy | السهم: Bandgap | الأعمدة: INSULATOR (يسار، فجوة كبيرة) | SEMICONDUCTOR (وسط، قليلة) | CONDUCTOR (يمين، متداخلة)."], ["ما الحجم المطبوع للذهب النانوي الأحمر أسفل الصفحة؟", "NANO (15 nm) مقابل MACRO (الذهب الأصفر) — The colour of gold depends on its size."]]], [24, [["اكتب الـ 6 بيانات على رسمة Signal trace أسفل ص20 واذكر متى يرتفع المنحنى ومتى ينخفض.", "Scan direction | Probe tip | Signal trace | d | Tunneling current | Specimen surface. يرتفع المنحنى فوق الذرة وينخفض بين الذرتين."], ["اذكر الـ 5 بيانات في رسمة AFM (ص21) وقارن شرط العينة بين STM و AFM.", "AFM labels: Laser Diode, Position-sensitive Photodetector, Cantilever Spring, Tip, Sample. STM يشترط عينة موصلة/شبه موصلة في فراغ؛ بينما AFM يعمل مع العوازل والعينات الحيوية (DNA/بروتين) في الهواء أو السائل."]]]], "exam_map": {"format_cards": ["📘 الميدتيرم: ص1–4 التعريفات (Define / MCQ / Compare / Classify)", "🔬 العملي: ص1–21 صور الكتاب (مسح البيانات + Explain)", "🎧 5 دروس صوتية (61 د) + 🎬 فيديوهان (18 د) من NotebookLM"], "formulas": [["سؤال التعريف (Define)", "اكتب التعريف الإنجليزي الدقيق من ملف ص1–4 مع الكلمات المفتاحية (مثل: at least one dimension / classically forbidden / without being consumed)."], ["سؤال الصورة (Practical Labels)", "تعرّف على اسم الظاهرة/الجهاز أولاً، ثم اكتب البيانات الإنجليزية الممسوحة بدقة (مثل 5 بيانات AFM أو 6 بيانات STM Signal trace أو 5 مراحل Gecko)."], ["سؤال علل (Explain)", "اربط الظاهرة دائماً بتركيبها النانوي الدقيق (مثل: fibroin / wax crystals + rough epidermal cells / 67 nm stagger / light scattering / tendency to agglomerate)."], ["سؤال التصنيف والمقارنة (Classify / Compare)", "نظّم الإجابة في نقاط مرقّمة أو جدول واضح (أشهرها: Intra vs Intermolecular، Conductors vs Semiconductors vs Insulators، STM vs AFM، Top-down vs Bottom-up)."]], "warnings": [["الخطأ / الفخ", "الصواب المعتمد من الدكتورة"], ["عملي ص12: 'Today, there are about 50 million!'", "خطأ مطبعي نبّهت الدكتورة لتصحيحه في المحاضرة 3: الصواب **50 Billion** ترانزستور في شريحة `2 nm` (كما هو صحيح في ص2 عملي)."], ["الخلط بين Nanoscience (ص2) و Nanotechnologies (ص3)", "`Nanoscience` = سهم أفقي (`horizontal-integrating` مع 7 علوم). `Nanotechnologies` = قطاعات صناعية رأسية (`VERTICAL INDUSTRIAL SECTORS` — 11 قطاعاً)."], ["الخلط بين Intramolecular و Intermolecular (ص3 ميدتيرم)", "`Intra` = كيميائية داخل الجزيء (2 فقط: Ionic, Covalent). `Inter` = فيزيائية ثلاثية الأبعاد بين الجزيئات (4: Ion-ion, Van der Waals, Hydrogen, Hydrophobic)."], ["حساب طاقة السطح في Agglomeration (ص16 عملي)", "المكعبان منفصلان `12γ` وعند التجمع `10γ` (وليس `11γ` لأن وجهين متلاصقين يختفيان)."], ["الفرق بين ألوان Lycurgus cup (ص10 عملي)", "إضاءة من الخارج (`outside`) ← **أخضر** (`green`). إضاءة من الداخل (`inside`) ← **أحمر ياقوتي** والملك **بنفسجي** (`purple`)."], ["قوة Spider silk مقابل Carbon nanotubes", "`Spider silk` أقوى **5 مرات** من الصلب بنفس الوزن؛ بينما `Carbon nanotubes` أقوى **100 مرة** وأخف **6 مرات**."], ["شرط العينة والوسط في STM مقابل AFM", "`STM`: موصّل/شبه موصّل + في `vacuum` + يقيس `tunneling current`. `AFM`: عازل/حيوي (`DNA`/بروتين) + هواء أو سائل + يقيس القوى (`forces`)."]], "comparisons": [[["وجه المقارنة", "STM (ص19–20)", "AFM (ص21)"], ["المبدأ (Principle)", "يقيس التيار النفقي الثابت (`tunneling current` بـ `nanoampere`) عبر مسافة `< 0.1 nm`", "يقيس قوى التجاذب/التنافر (`attractive / repulsive forces`) عبر `Cantilever + Laser Diode + Photodetector`"], ["نوع العينة (Sample)", "`Conducting` أو `semiconducting` فقط (والعازل يُطلى بذهب رقيق)", "يعمل مع العوازل (`insulating`) والعينات الحيوية (`DNA`, بروتينات)"], ["بيئة العمل (Environment)", "في الفراغ (`in vacuum`) حتى لا يعيق الهواء حركة الإلكترونات", "في الهواء (`air`) أو في وسط سائل (`liquid environment`)"], ["قدرات إضافية", "تحريك الذرات المنفردة + إحداث تفاعلات كيميائية + `3D profile`", "الحفر/الكتابة بالحبر (`scratching / ink`) والختم على مقياس النانو (`nanometer stamp`)"]], [["النوع", "حجم `Band gap`", "حركة الإلكترونات"], ["Conductors (Metals)", "متداخلة (`overlap`) — فجوة صغيرة جداً", "الطاقة الحرارية (`thermal energy`) كافية لتحفيز الإلكترونات"], ["Semiconductors", "قليلة (`a few electron volts`)", "تقفز الإلكترونات عندما يتجاوز الجهد المطبق (`applied voltage`) طاقة الفجوة"], ["Insulators", "كبيرة جداً (`large`)", "تحتاج جهداً ضخماً جداً (`enormous amount of voltage`) لتخطي الحاجز"]]]}, "videos": [{"title": "🎬 فيديو الشرح العملي 1: المقياس والمواد الطبيعية وتاريخ النانو (عملي ص 1–13)", "src": "videos/video_01.mp4", "duration": "09:09", "desc": "شرح بصري متعمّق من الصفر باللهجة المصرية لرسومات الفصول 1 و2 و3 (سُلّم الأحجام، الطين، الكيراتين، حرير العنكبوت، العظم، الأوبال، الفراشة، اللوتس، البرص، كأس ليكورجوس، الفوليرين، والبلورات السائلة)."}, {"title": "🎬 فيديو الشرح العملي 2: التأثيرات النانوية ومجاهر STM و AFM (عملي ص 14–21)", "src": "videos/video_02.mp4", "duration": "09:14", "desc": "شرح بصري متعمّق من الصفر باللهجة المصرية لرسومات الفصول 4 و5 و6 (النفق الكمومي، تقسيم المكعب، طاقة السطح 12γ→10γ، الحفز والكشف، فجوة الطاقة، وكل بيانات STM و AFM)."}]}</script>
+<script>
+const data = JSON.parse(document.getElementById("course-data").textContent);
+const { units, slides, glossary } = data;
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const storageKey = "nano_zero_course_v1";
+const themeKey = "nano_zero_theme_v1";
+
+function escapeText(text) {
+  return String(text ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+function isolate(text) {
+  return '<bdi dir="ltr" class="en">' + escapeText(text) + "</bdi>";
+}
+function format(text) {
+  let s = escapeText(text);
+  s = s.replace(/`([^`]+)`/g, (_, code) => "<code>" + code + "</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\n/g, "<br>");
+  return s;
+}
+function button(label, attrs = "") {
+  return '<button type="button" ' + attrs + ">" + label + "</button>";
+}
+function searchKey(s) {
+  return String(s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
+}
+function matchesAll(haystack, query) {
+  if (!query) return true;
+  return query.split(/\s+/).every(tok => haystack.includes(tok));
+}
+
+// Theme
+const savedTheme = localStorage.getItem(themeKey) || "dark";
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  const btn = $("#theme-toggle");
+  const isDark = t === "dark";
+  btn.setAttribute("aria-pressed", isDark);
+  btn.textContent = isDark ? "☀️ الوضع الفاتح" : "🌙 الوضع الداكن";
+  try { localStorage.setItem(themeKey, t); } catch {}
+}
+applyTheme(savedTheme);
+$("#theme-toggle").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+
+// Progress state
+function defaultProgress() { return { active: 1, states: {}, labelsHidden: false }; }
+function validatedProgress(obj) {
+  const out = defaultProgress();
+  if (obj && typeof obj === "object") {
+    if (Number.isInteger(obj.active) && obj.active >= 1 && obj.active <= slides.length) out.active = obj.active;
+    if (obj.states && typeof obj.states === "object") {
+      for (const [k, v] of Object.entries(obj.states)) {
+        const n = Number(k);
+        if (Number.isInteger(n) && n >= 1 && n <= slides.length && (v === "done" || v === "retry")) out.states[n] = v;
+      }
+    }
+    if (typeof obj.labelsHidden === "boolean") out.labelsHidden = obj.labelsHidden;
+  }
+  return out;
+}
+let progress = defaultProgress();
+try {
+  const raw = localStorage.getItem(storageKey);
+  if (raw) progress = validatedProgress(JSON.parse(raw));
+} catch {}
+function saveProgress() {
+  try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
+}
+function status(msg) {
+  const el = $("#status");
+  el.textContent = msg;
+  el.hidden = false;
+}
+
+let currentTab = "study";
+let filter = "all";
+let active = progress.active;
+let showOnly = slides;
+let zoomTrigger = null;
+
+const slideIndex = slides.map(s => searchKey([
+  s.slide_num, s.page_label, s.display_title, s.intro,
+  ...s.explanation, ...s.labels, s.traps,
+  ...s.questions.map(q => q.q + " " + q.a)
+].join(" ")));
+const termsIndex = glossary.map(t => searchKey(t.term + " " + t.ar + " " + t.def));
+
+function filteredSlides() {
+  const q = searchKey($("#slide-search").value);
+  return slides.filter((s, i) => {
+    if (filter === "midterm" && s.kind !== "midterm") return false;
+    if (filter === "practical" && s.kind !== "practical") return false;
+    if (filter === "high" && s.importance !== "high") return false;
+    if (filter === "retry" && progress.states[s.slide_num] !== "retry") return false;
+    return matchesAll(slideIndex[i], q);
+  });
+}
+
+function updateProgress() {
+  const doneCount = slides.filter(s => progress.states[s.slide_num] === "done").length;
+  const highSlides = slides.filter(s => s.importance === "high");
+  const highDone = highSlides.filter(s => progress.states[s.slide_num] === "done").length;
+  $("#overall-count").textContent = "تم فهم " + doneCount + " من " + slides.length + " صفحة";
+  $("#overall-bar").value = doneCount;
+  $("#high-count").textContent = highDone + " من " + highSlides.length + " صفحة مهمة جداً";
+  for (const u of units) {
+    const us = slides.filter(s => s.unit === u.num);
+    const ud = us.filter(s => progress.states[s.slide_num] === "done").length;
+    const countEl = $("#unit-count-" + u.num);
+    const barEl = $("#unit-progress-" + u.num);
+    if (countEl) countEl.textContent = ud + "/" + us.length;
+    if (barEl) barEl.value = ud;
+  }
+}
+
+function imageBlock(s, compact = false) {
+  const kindBadge = s.kind === "midterm"
+    ? '<span class="badge midterm">📘 ميدتيرم</span>'
+    : '<span class="badge practical">🔬 عملي</span>';
+  const impBadge = s.importance === "high" ? '<span class="badge high">🎯 مهم جداً</span>' : "";
+  const st = progress.states[s.slide_num];
+  const stBadge = st === "done" ? '<span class="badge mastered">فهمتها ✓</span>' :
+    st === "retry" ? '<span class="badge to-review">مراجعة ↺</span>' : "";
+  return '<div class="visual-bar"><div><span class="badge">' + escapeText(s.page_label) + '</span>' +
+    kindBadge + impBadge + (compact ? "" : stBadge) + '</div>' +
+    button("🔍 تكبير الصفحة", 'data-lightbox="' + s.slide_num + '"') + '</div>' +
+    '<button type="button" class="photo-button" data-lightbox="' + s.slide_num + '" aria-label="تكبير ' + escapeText(s.page_label) + '">' +
+    '<img class="slide-image" src="' + s.image + '" alt="' + escapeText(s.display_title) + '" loading="lazy"></button>';
+}
+
+let qUid = 0;
+function questionBlock(qText, qType, aHtml) {
+  const id = "ans-" + (++qUid);
+  const badge = qType ? '<span class="badge">' + isolate(qType) + '</span> ' : "";
+  return '<div class="question"><p>' + badge + format(qText) + '</p>' +
+    button("اعرض الإجابة النموذجية 👁️", 'data-reveal aria-expanded="false" aria-controls="' + id + '"') +
+    '<div id="' + id + '" class="answer" hidden>' + aHtml + '</div></div>';
+}
+
+function glossaryCard(t, jumpBtn = false) {
+  return '<article class="glossary-item"><h3>' + isolate(t.term) + '</h3>' +
+    '<p><strong>' + format(t.ar) + '</strong></p><p>' + format(t.def) + '</p>' +
+    (jumpBtn ? '<div class="controls">' + button("افتح " + escapeText(slides[t.slide - 1].page_label), 'data-jump="' + t.slide + '"') + '</div>' : "") +
+    '</article>';
+}
+
+function renderBoard(s) {
+  const st = progress.states[s.slide_num];
+  const labelsOpen = !progress.labelsHidden;
+  const labelsHtml = '<section class="labels-box">' +
+    '<div class="controls" style="justify-content:space-between"><h3>🏷️ البيانات والنقاط المطلوب حفظها في الامتحان</h3>' +
+    button(labelsOpen ? "🙈 اخفِ البيانات لاختبار نفسك" : "👁️ اكشف البيانات", 'data-toggle-labels aria-pressed="' + (!labelsOpen) + '"') + '</div>' +
+    '<ul id="labels-ul"' + (labelsOpen ? "" : " hidden") + '>' +
+    s.labels.map(l => '<li>' + format(l) + '</li>').join("") + '</ul></section>';
+
+  const qsHtml = s.questions.length
+    ? '<section><h3>📝 أسئلة متوقعة على هذه الصفحة</h3><div class="controls">' +
+      button("اعرض كل الإجابات", 'data-all-answers aria-pressed="false"') + '</div>' +
+      s.questions.map(q => questionBlock(q.q, q.type, format(q.a))).join("") + '</section>'
+    : "";
+
+  const trapHtml = s.traps
+    ? '<aside class="trap"><h3>⚠️ تنبيه الدكتورة وفخ الامتحان</h3><p>' + format(s.traps) + '</p></aside>'
+    : "";
+
+  const slideTerms = (s.terms || []).map(idx => glossary[idx]).filter(Boolean);
+  const termsHtml = slideTerms.length
+    ? '<details class="fold"><summary>🔤 مصطلحات الصفحة (' + slideTerms.length + ')</summary><div class="gloss-grid">' +
+      slideTerms.map(t => glossaryCard(t, false)).join("") + '</div></details>'
+    : "";
+
+  $("#board").innerHTML =
+    '<figure class="visual">' + imageBlock(s, false) + '</figure>' +
+    '<article class="teaching">' +
+      '<h2 id="slide-title" tabindex="-1">' + escapeText(s.page_label) + ' · ' + format(s.display_title) + '</h2>' +
+      '<p class="intro">' + format(s.intro) + '</p>' +
+      '<h3>📖 الشرح من الصفر (مربوط بتفريغ المحاضرة)</h3>' +
+      '<ul>' + s.explanation.map(p => '<li>' + format(p) + '</li>').join("") + '</ul>' +
+      labelsHtml + trapHtml + qsHtml + termsHtml +
+      '<div class="mastery controls">' +
+        button(st === "done" ? "تم الفهم ✓ (اضغط للإلغاء)" : "فهمت الصفحة تمام ✓", 'data-mastery="done" class="' + (st === "done" ? "primary" : "") + '"') +
+        button(st === "retry" ? "في قائمة المراجعة ↺" : "أضف للمراجعة تاني ↺", 'data-mastery="retry" aria-pressed="' + (st === "retry") + '"') +
+      '</div>' +
+    '</article>';
+}
+
+function renderFinder() {
+  showOnly = filteredSlides();
+  const q = $("#slide-search").value.trim();
+  const list = $("#slide-list");
+  list.classList.toggle("searching", Boolean(q));
+  $("#finder-status").textContent = "معروض " + showOnly.length + " من " + slides.length + " صفحة";
+  list.innerHTML = showOnly.map(s => {
+    const cls = [progress.states[s.slide_num] || ""].filter(Boolean).join(" ");
+    const cur = s.slide_num === active ? ' aria-current="true"' : "";
+    const label = q ? (s.page_label + " — " + s.display_title) : s.page_label;
+    return button(escapeText(label), 'data-slide="' + s.slide_num + '" class="' + cls + '"' + cur);
+  }).join("");
+
+  const empty = $("#study-empty");
+  const detail = $("#study-detail");
+  if (!showOnly.length) {
+    empty.hidden = false;
+    detail.hidden = true;
+    empty.innerHTML = "<p>لا توجد صفحات مطابقة للفلتر أو البحث الحالي. اضغط «الكل (25 صفحة)» لإظهار جميع الصفحات.</p>";
+    return;
+  }
+  empty.hidden = true;
+  detail.hidden = false;
+  if (!showOnly.some(s => s.slide_num === active)) active = showOnly[0].slide_num;
+  const s = slides[active - 1];
+  progress.active = active;
+
+  $$(".unit-opening").forEach(el => { el.hidden = Number(el.dataset.opening) !== s.unit; });
+  $$("[data-unit]").forEach(btn => btn.setAttribute("aria-current", Number(btn.dataset.unit) === s.unit));
+  $("#mobile-unit").value = String(s.unit);
+  $$("[data-filter]").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.filter === filter));
+
+  const idx = showOnly.findIndex(x => x.slide_num === active);
+  $("#previous").disabled = idx <= 0;
+  $("#next").disabled = idx >= showOnly.length - 1;
+  renderBoard(s);
+}
+
+function updateStudy() { renderFinder(); }
+
+function showTab(name, focusTab = false) {
+  currentTab = name;
+  $$("[data-tab]").forEach(btn => {
+    const on = btn.dataset.tab === name;
+    btn.setAttribute("aria-selected", on);
+    btn.tabIndex = on ? 0 : -1;
+    if (on && focusTab) btn.focus();
+  });
+  for (const id of ["study", "map", "exam", "glossary"]) $("#" + id).hidden = id !== name;
+  if (name === "map" && !$("#map").innerHTML) renderMap();
+  if (name === "exam" && !$("#exam").innerHTML) renderExam();
+  if (name === "glossary" && !$("#glossary-list").innerHTML) renderGlossary();
+}
+
+function openSlide(number, jump = false) {
+  active = number;
+  progress.active = number;
+  if (!filteredSlides().some(s => s.slide_num === number)) {
+    filter = "all";
+    $("#slide-search").value = "";
+  }
+  showTab("study");
+  updateStudy();
+  saveProgress();
+  if (jump) {
+    $(".slide-nav").scrollIntoView({ block: "start" });
+    $("#slide-title")?.focus({ preventScroll: true });
+  }
+}
+
+function openUnit(num) {
+  const u = units[num - 1];
+  const match = filteredSlides().find(s => s.unit === u.num);
+  openSlide(match ? match.slide_num : u.first);
+  window.scrollTo({ top: Math.min(window.scrollY, $("main").offsetTop), behavior: "auto" });
+}
+
+function stepSlide(delta) {
+  const idx = showOnly.findIndex(s => s.slide_num === active);
+  const cand = showOnly[idx + delta];
+  if (cand) openSlide(cand.slide_num);
+}
+
+function markSlide(state) {
+  if (progress.states[active] === state) delete progress.states[active];
+  else progress.states[active] = state;
+  updateProgress();
+  updateStudy();
+  saveProgress();
+}
+
+function renderGlossary() {
+  const q = searchKey($("#term-search").value);
+  const terms = glossary.filter((_, i) => matchesAll(termsIndex[i], q))
+    .sort((a, b) => a.term.localeCompare(b.term, "en"));
+  $("#term-count").textContent = terms.length + " من " + glossary.length + " مصطلح";
+  $("#glossary-list").innerHTML = terms.map(t => glossaryCard(t, true)).join("") ||
+    '<p class="muted">لا يوجد مصطلح مطابق. جرّب كلمة أخرى.</p>';
+}
+
+function setAnswer(control, open) {
+  control.setAttribute("aria-expanded", open);
+  control.textContent = open ? "اخفِ الإجابة" : "اعرض الإجابة النموذجية 👁️";
+  $("#" + control.getAttribute("aria-controls")).hidden = !open;
+}
+
+function syncAnswerToggle() {
+  const board = $("#board");
+  const all = $("[data-all-answers]", board);
+  if (!all) return;
+  const open = $$("[data-reveal]", board).every(c => c.getAttribute("aria-expanded") === "true");
+  all.setAttribute("aria-pressed", open);
+  all.textContent = open ? "اخفِ كل الإجابات" : "اعرض كل الإجابات";
+}
+
+function setZoom(level) {
+  const stage = $("#zoom-stage");
+  stage.style.setProperty("--zoom", (level * 100) + "%");
+  stage.classList.toggle("magnified", level > 1);
+  stage.scrollTop = 0;
+  stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+  $$("[data-zoom]").forEach(c => c.setAttribute("aria-pressed", Number(c.dataset.zoom) === level));
+}
+
+function openZoom(num, trigger) {
+  zoomTrigger = trigger;
+  const s = slides[num - 1];
+  $("#zoom-photo").src = s.image;
+  $("#zoom-photo").alt = s.display_title;
+  $("#zoom-title").textContent = "تكبير " + s.page_label + " — " + s.display_title;
+  $("#lightbox").showModal();
+  setZoom(1);
+  $("#close-zoom").focus();
+}
+
+function tableMarkup(table) {
+  const [headers, ...rows] = table;
+  return '<div class="table-scroll" tabindex="0"><table><thead><tr>' +
+    headers.map(c => '<th scope="col">' + format(c) + '</th>').join("") + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map(c => '<td>' + format(c) + '</td>').join("") + '</tr>').join("") +
+    '</tbody></table></div>';
+}
+
+function renderMap() {
+  const m = data.exam_map;
+  const vidsHtml = '<section class="card"><h2>🎬 فيديوهات الشرح التفصيلي من NotebookLM (باللهجة المصرية)</h2>' +
+    '<p class="muted">شاهد الفيديوهين لربط كل رسومات العملي الـ 21 ببعضها من الصفر قبل الحل.</p>' +
+    '<div class="video-grid">' + data.videos.map(v =>
+      '<article class="card"><h3>' + escapeText(v.title) + ' <span class="badge">' + isolate(v.duration) + '</span></h3>' +
+      '<p class="muted" style="margin-top:.35rem">' + escapeText(v.desc) + '</p>' +
+      '<video controls preload="metadata" src="' + v.src + '"></video></article>'
+    ).join("") + '</div></section>';
+
+  $("#map").innerHTML =
+    '<header class="pane-heading"><h2>فيديوهات الشرح وخريطة تقفيل امتحان النانو</h2>' +
+    '<p>كل ما تحتاجه لتقفيل الميدتيرم (ص1–4) والعملي (ص1–21) في مكان واحد.</p></header>' +
+    '<section class="card"><div class="format-grid">' +
+    m.format_cards.map(c => '<div>' + format(c) + '</div>').join("") + '</div></section>' +
+    vidsHtml +
+    '<section class="card"><h2>تجاوب إزاي في كل نوع سؤال؟</h2><div class="formula-grid">' +
+    m.formulas.map(([t, body]) => '<div><h3>' + format(t) + '</h3><p>' + format(body) + '</p></div>').join("") +
+    '</div></section>' +
+    '<section class="card"><h2>⚠️ أهم فخاخ الامتحان وتصحيح خطأ الكتاب</h2>' + tableMarkup(m.warnings) + '</section>' +
+    '<section class="card"><h2>المقارنات الذهبية المضمونة</h2>' +
+    '<h3>1. مقارنة STM مقابل AFM</h3>' + tableMarkup(m.comparisons[0]) +
+    '<h3 style="margin-top:1rem">2. مقارنة Conductors vs Semiconductors vs Insulators</h3>' + tableMarkup(m.comparisons[1]) + '</section>';
+}
+
+// Exam Simulator
+const allMcqs = data.mcqs.map((_, i) => i);
+const mockMinutes = 25;
+let round = allMcqs;
+let responses = new Map();
+let roundAnswers = new Map();
+let deadline = null;
+let clockId = null;
+let expired = false;
+
+function renderMcq(index) {
+  const [slideNum, prompt, choices, explanation] = data.mcqs[index];
+  const selected = roundAnswers.get(index);
+  const answered = selected !== undefined;
+  const correctIndex = (index * 3 + 1) % choices.length;
+  const options = [...choices.slice(1)];
+  options.splice(correctIndex, 0, choices[0]);
+  const buttons = options.map((choice, opt) => {
+    const correct = opt === correctIndex;
+    const style = answered && correct ? "right" : answered && opt === selected ? "wrong" : "";
+    return button((style ? (correct ? "✓ " : "✕ ") : "") + format(choice),
+      'data-choice="' + opt + '" class="' + style + '"' + (answered || expired ? " disabled" : ""));
+  }).join("");
+  const isCorrect = selected === correctIndex;
+  const fb = answered ? '<div id="feedback-' + index + '" class="feedback' + (isCorrect ? "" : " wrong") +
+    '" tabindex="-1"><p><strong>' + (isCorrect ? "إجابة صحيحة ✓" : "الإجابة الصحيحة: " + format(choices[0])) +
+    '</strong></p><p>' + format(explanation) + '</p><div class="controls">' +
+    button("راجع " + escapeText(slides[slideNum - 1].page_label), 'data-jump="' + slideNum + '"') + '</div></div>' : "";
+  return '<article class="question" data-mcq="' + index + '"><h3>' + (index + 1) + ' · ' + isolate(prompt) +
+    '</h3><div class="mcq-options">' + buttons + '</div>' + fb + '</article>';
+}
+
+function renderScore() {
+  const correct = [...responses.values()].filter(Boolean).length;
+  $("#score").textContent = correct + " / " + data.mcqs.length;
+  $("#round-count").textContent = "جاوبت " + roundAnswers.size + " من " + round.length + " في المحاولة دي";
+  $("#retry-exam").disabled = ![...responses.values()].includes(false);
+}
+
+function renderMcqs() {
+  $("#mcqs").innerHTML = round.map(renderMcq).join("");
+  renderScore();
+}
+
+function updateTimer() {
+  if (deadline === null) {
+    if (!expired && roundAnswers.size < round.length) $("#timer").textContent = "من غير وقت";
+    return;
+  }
+  const remain = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  $("#timer").innerHTML = isolate(Math.floor(remain / 60) + ":" + String(remain % 60).padStart(2, "0"));
+  if (!remain) {
+    deadline = null; expired = true; clearInterval(clockId);
+    $("#timer-announcement").textContent = "انتهى الوقت! تقدر تبدأ محاولة جديدة.";
+    $("#timer-announcement").hidden = false;
+    renderMcqs();
+  }
+}
+
+function answerMcq(control) {
+  updateTimer();
+  const card = control.closest("[data-mcq]");
+  const idx = Number(card.dataset.mcq);
+  if (expired || roundAnswers.has(idx)) return;
+  const choice = Number(control.dataset.choice);
+  roundAnswers.set(idx, choice);
+  responses.set(idx, choice === (idx * 3 + 1) % data.mcqs[idx][2].length);
+  card.outerHTML = renderMcq(idx);
+  $("#feedback-" + idx).focus({ preventScroll: true });
+  renderScore();
+  if (roundAnswers.size === round.length && deadline !== null) {
+    deadline = null; clearInterval(clockId);
+    $("#timer").textContent = "اكتملت المحاولة ✓";
+  }
+}
+
+function startExam(wrongOnly) {
+  const wrong = [...responses].filter(([, ok]) => !ok).map(([i]) => i);
+  round = wrongOnly ? wrong.sort((a, b) => a - b) : allMcqs;
+  if (!round.length) return;
+  if (!wrongOnly) responses = new Map();
+  roundAnswers = new Map();
+  expired = false; clearInterval(clockId);
+  $("#timer-announcement").hidden = true;
+  deadline = $('input[name="mode"]:checked').value === "timed" ? Date.now() + mockMinutes * 60 * 1000 : null;
+  if (deadline !== null) clockId = setInterval(updateTimer, 250);
+  renderMcqs();
+  updateTimer();
+}
+
+function renderExam() {
+  $("#exam").innerHTML =
+    '<header class="pane-heading"><h2>محاكي امتحان النانو (الميدتيرم + العملي)</h2><p>30 سؤال اختيار من متعدد بالتصحيح الفوري، و12 سؤال مقالي/تعريفات/مقارنات، و10 شرائح عملي حقيقية من الكتاب.</p></header>' +
+    '<section class="card"><h2>أولاً: اختبار الميدتيرم والمنهج · ' + data.mcqs.length + ' سؤال MCQ</h2>' +
+    '<div class="mode"><label><input name="mode" type="radio" value="untimed" checked> من غير وقت</label>' +
+    '<label><input name="mode" type="radio" value="timed"> بوقت · ' + mockMinutes + ' دقيقة</label></div>' +
+    '<div class="controls" style="margin-top:.5rem">' + button("ابدأ محاولة جديدة", 'id="reset-exam"') +
+    button("أعد الأسئلة اللي غلطت فيها فقط", 'id="retry-exam" disabled') + '</div>' +
+    '<div class="scorebar"><output id="score" dir="ltr"></output><span id="round-count"></span><span id="timer"></span></div>' +
+    '<p id="timer-announcement" role="status" hidden></p><div id="mcqs" class="mcq-list"></div></section>' +
+    '<section><div class="pane-heading"><h2>ثانياً: أسئلة المقالي والتعريفات والمقارنات · ' + data.essays.length + ' سؤال</h2>' +
+    '<p>حاول تسترجع الإجابة الإنجليزية وبعدين اكشف نقاط التصحيح.</p></div>' +
+    data.essays.map(([sNum, prompt, rubric], i) => '<article class="card"><h3>سؤال ' + (i + 1) + '</h3>' +
+      questionBlock(prompt, "Written / Define / Compare", '<strong>نقاط التصحيح النموذجية:</strong><ul>' +
+        rubric.map(r => '<li>' + format(r) + '</li>').join("") + '</ul>' +
+        button("راجع " + escapeText(slides[sNum - 1].page_label), 'data-jump="' + sNum + '"')) + '</article>').join("") + '</section>' +
+    '<section><div class="pane-heading"><h2>ثالثاً: محاكي امتحان العملي بالصور · ' + data.exam_slides.length + ' صفحات مختارة</h2>' +
+    '<p>كبّر الصورة، اختبر نفسك في البيانات الممسوحة، ثم اكشف الإجابة النموذجية.</p></div>' +
+    data.exam_slides.map(([sNum, qs]) => '<article class="card mock-slide"><h3>' + escapeText(slides[sNum - 1].page_label) + ' · ' + format(slides[sNum - 1].display_title) + '</h3>' +
+      '<figure>' + imageBlock(slides[sNum - 1], true) + '</figure>' +
+      qs.map(([q, a]) => questionBlock(q, "Practical Image", format(a))).join("") + '</article>').join("") + '</section>';
+  renderMcqs();
+  updateTimer();
+}
+
+// Export / Import JSON
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "تقدم دورة النانو.json";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status("تم تنزيل ملف حفظ التقدم.");
+}
+async function importProgress(file) {
+  if (!file) return;
+  try {
+    progress = validatedProgress(JSON.parse(await file.text()));
+    active = progress.active; filter = "all"; $("#slide-search").value = "";
+    updateProgress(); updateStudy(); saveProgress();
+    status("تم استعادة التقدم بنجاح.");
+  } catch { status("تعذّر قراءة ملف JSON."); }
+}
+
+// Init sidebar & audio controls
+$("#mobile-unit").innerHTML = units.map(u => '<option value="' + u.num + '">الوحدة ' + u.num + ' · ' + escapeText(u.title) + '</option>').join("");
+$("#mobile-unit").addEventListener("change", e => openUnit(Number(e.currentTarget.value)));
+
+$("#unit-buttons").innerHTML = units.map(u =>
+  button('<strong>الوحدة ' + u.num + ' · ' + escapeText(u.title) + '</strong><small>🎧 ' + u.duration +
+    ' · تم فهم <span id="unit-count-' + u.num + '"></span></small>' +
+    '<progress id="unit-progress-' + u.num + '" value="0" max="' + (u.last - u.first + 1) + '"></progress>',
+    'data-unit="' + u.num + '"')
+).join("");
+
+for (const audio of $$("audio")) {
+  const lesson = audio.closest(".lesson-audio");
+  const note = $(".audio-status", lesson);
+  const playable = () => Number.isFinite(audio.duration) && audio.duration > 0;
+  function updateMedia() {
+    $$("[data-seek]", lesson).forEach(c => { c.disabled = !playable(); });
+    $$("[data-rate]", lesson).forEach(c => c.setAttribute("aria-pressed", Number(c.dataset.rate) === audio.playbackRate));
+  }
+  ["loadedmetadata", "durationchange", "ratechange", "error"].forEach(ev => audio.addEventListener(ev, updateMedia));
+  audio.addEventListener("error", () => { note.textContent = "تعذّر تحميل الصوت. تأكد أن مجلد «دورة الشرح من الصفر/audio» بجانب ملف HTML."; });
+  audio.addEventListener("loadedmetadata", () => { note.textContent = "الدرس الصوتي جاهز. اختار السرعة المناسبة واستمع أثناء تصفح الصور."; });
+  $(".media-buttons", lesson).addEventListener("click", e => {
+    const c = e.target.closest("button"); if (!c) return;
+    if ("rate" in c.dataset) { audio.defaultPlaybackRate = audio.playbackRate = Number(c.dataset.rate); updateMedia(); }
+    else if (playable()) { audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + Number(c.dataset.seek))); }
+  });
+  updateMedia();
+}
+
+// Events
+$("#slide-search").addEventListener("input", renderFinder);
+$("#term-search").addEventListener("input", renderGlossary);
+$("#export").addEventListener("click", exportProgress);
+$("#import").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", e => { importProgress(e.target.files[0]); e.target.value = ""; });
+$("#previous").addEventListener("click", () => stepSlide(-1));
+$("#next").addEventListener("click", () => stepSlide(1));
+$("#close-zoom").addEventListener("click", () => $("#lightbox").close());
+$("#lightbox").addEventListener("click", e => { if (e.target === $("#zoom-stage") || e.target === e.currentTarget) e.currentTarget.close(); });
+$("#lightbox").addEventListener("close", () => { zoomTrigger?.focus({ preventScroll: true }); });
+
+document.addEventListener("click", e => {
+  const c = e.target.closest("button");
+  if (!c || c.disabled) return;
+  const a = c.dataset;
+  if ("tab" in a) showTab(a.tab);
+  if ("filter" in a) { filter = a.filter; updateStudy(); saveProgress(); }
+  if ("unit" in a) openUnit(Number(a.unit));
+  if ("slide" in a) openSlide(Number(a.slide), Boolean($("#slide-search").value.trim()));
+  if ("jump" in a) openSlide(Number(a.jump), true);
+  if ("mastery" in a) markSlide(a.mastery);
+  if ("lightbox" in a) openZoom(Number(a.lightbox), c);
+  if ("zoom" in a) setZoom(Number(a.zoom));
+  if ("toggleLabels" in a) {
+    progress.labelsHidden = !progress.labelsHidden;
+    saveProgress();
+    renderBoard(slides[active - 1]);
+  }
+  if ("reveal" in a) {
+    setAnswer(c, c.getAttribute("aria-expanded") !== "true");
+    if ($("#board").contains(c)) syncAnswerToggle();
+  }
+  if ("allAnswers" in a) {
+    const open = c.getAttribute("aria-pressed") !== "true";
+    $$("[data-reveal]", $("#board")).forEach(item => setAnswer(item, open));
+    syncAnswerToggle();
+  }
+  if ("choice" in a) answerMcq(c);
+  if (c.id === "reset-exam") startExam(false);
+  if (c.id === "retry-exam") startExam(true);
+});
+
+document.addEventListener("keydown", e => {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || $("#lightbox").open) return;
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const delta = e.key === "ArrowLeft" ? -1 : 1;
+  if (currentTab === "study" && !e.target.closest("input, textarea, select, audio, video, [contenteditable]")) {
+    stepSlide(delta);
+    e.preventDefault();
+  }
+});
+
+updateProgress();
+updateStudy();
+</script>
+</body>
+</html>
