@@ -119,13 +119,26 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .story-head { display: flex; gap: .55rem; flex-wrap: wrap; align-items: baseline; }
 .unit-chip, .muted { color: var(--muted); }
 .unit-audio-cta { margin-top: .6rem; }
-#sync-dock { position: fixed; bottom: 0; inset-inline: 0; z-index: 40; background: var(--card); border-top: 2px solid var(--teal); box-shadow: 0 -4px 18px #0002; padding: .35rem max(12px, 3vw) calc(.35rem + env(safe-area-inset-bottom)); }
-.sync-row { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .6rem; }
-#sync-player { margin-top: .3rem; }
-#sync-caption { flex: 1 1 10rem; min-width: 0; font-size: .9rem; }
-#sync-dock button, .timestamp { min-height: 32px; font-size: .83rem; padding: .2rem .5rem; }
-#sync-dock.collapsed #sync-caption, #sync-dock.collapsed #sync-toggle { display: none; }
-#sync-dock.collapsed .sync-row { justify-content: space-between; }
+#sync-dock { position: fixed; bottom: 0; inset-inline: 0; z-index: 40; background: var(--card); background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -3px 14px #0002; padding-bottom: env(safe-area-inset-bottom); }
+#sync-dock button { display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1; }
+.sync-inner { max-width: 1580px; margin-inline: auto; padding: .35rem max(12px, 2vw); }
+.sync-bar, .sync-info, .sync-controls, .sync-actions { display: flex; align-items: center; }
+.sync-bar { min-height: 38px; justify-content: center; gap: .6rem; flex-wrap: nowrap; }
+.sync-info { flex: 0 1 auto; max-width: 380px; min-width: 0; gap: .4rem; }
+.sync-info .badge { display: inline-flex; align-items: center; height: 28px; padding: 0 .5rem; flex: none; white-space: nowrap; border-radius: 8px; }
+#sync-caption { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; }
+.sync-controls, .sync-actions { gap: .4rem; flex-shrink: 0; }
+#sync-audio { margin: 0; height: 34px; width: clamp(230px, 24vw, 310px); flex-shrink: 0; }
+.sync-speed-group { display: inline-flex; align-items: center; gap: 2px; height: 34px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+.sync-speed-group button { flex: none; min-height: 28px; height: 28px; padding: 0 .45rem; font-size: .79rem; border: 0; border-radius: 6px; background: transparent; }
+.sync-sep { width: 1px; height: 16px; background: var(--line); margin-inline: 2px; flex: none; }
+.sync-speed-group button[aria-pressed="true"] { background: var(--teal-btn); color: var(--button-ink); }
+.sync-actions button { min-height: 34px; height: 34px; padding: 0 .65rem; font-size: .82rem; white-space: nowrap; }
+#sync-dock.collapsed .sync-inner { padding-block: .25rem; }
+#sync-dock.collapsed .sync-bar { justify-content: space-between; min-height: 32px; flex-wrap: nowrap; }
+#sync-dock.collapsed .sync-info { flex: 1 1 0; max-width: none; }
+#sync-dock.collapsed #sync-toggle, #sync-dock.collapsed #cue-page { display: none; }
+.timestamp { min-height: 32px; font-size: .83rem; padding: .2rem .5rem; }
 main { padding-bottom: calc(var(--dock-height, 140px) + 1.5rem); }
 html { scroll-padding-bottom: calc(var(--dock-height, 140px) + .5rem); }
 .photo-wrap, .zoom-photo-wrap { position: relative; display: block; width: 100%; }
@@ -137,14 +150,9 @@ html { scroll-padding-bottom: calc(var(--dock-height, 140px) + .5rem); }
 .sync-active::after { content: "🎙️ يُشرح الآن"; display: inline-block; color: var(--teal); font-size: .78rem; margin-inline: .35rem; }
 .timestamp { margin-inline-start: .35rem; }
 @media (prefers-reduced-motion: reduce) { .img-focus-box { animation: none; transition: none; } }
-audio { margin-top: .6rem; }
-.lesson-audio h3 { margin-bottom: .45rem; }
-.audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-audio { max-width: 100%; width: 22rem; height: 42px; }
 video { display: block; width: 100%; max-height: 520px; border-radius: 10px; background: #000; margin-top: .65rem; }
 .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 1rem; margin-top: .75rem; }
 .media-buttons button { min-height: 36px; font-size: .86rem; }
-.audio-status { font-size: .87rem; color: var(--muted); margin-top: .35rem; }
 .slide-nav { justify-content: space-between; margin-block: 1rem .6rem; }
 .board { display: grid; grid-template-areas: "teaching visual"; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: .9rem; align-items: start; }
 .visual { grid-area: visual; overflow: hidden; }
@@ -216,10 +224,21 @@ dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
   .layout { grid-template-columns: minmax(185px, 13.8rem) minmax(0, 1fr); }
   .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
 }
+@media (max-width: 1120px) {
+  .sync-bar { flex-wrap: wrap; justify-content: space-between; gap: .35rem .5rem; }
+  .sync-info { flex: 1 1 0; max-width: none; }
+  .sync-controls { order: 1; flex: 1 0 100%; min-width: 0; }
+  #sync-audio { flex: 1 1 200px; min-width: 180px; }
+}
 @media (max-width: 930px) {
   .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: "visual" "teaching"; }
 }
 @media (max-width: 700px) {
+  .sync-controls { flex-wrap: wrap; justify-content: center; }
+  #sync-audio { width: 100%; flex-basis: 100%; min-width: 0; }
+  .sync-speed-group { max-width: 100%; overflow-x: auto; }
+  .sync-info #cue-page { max-width: 28%; overflow: hidden; text-overflow: ellipsis; }
+  .sync-info, .sync-actions { gap: .2rem; }
   main { padding-top: 16px; }
   .layout, .hero { grid-template-columns: minmax(0, 1fr); }
   .progress-panel { border-inline-start: 0; border-top: 1px solid var(--line); padding: .65rem 0 0; }
@@ -355,16 +374,24 @@ dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
   </section>
 </main>
 <aside id="sync-dock" aria-label="الشرح الصوتي">
-  <div class="sync-row"><strong id="sync-unit-label" class="badge"></strong>
-    <div id="sync-caption" role="status"><span id="cue-text"></span> <span class="badge" id="cue-page" hidden></span></div>
-    <button id="sync-toggle" aria-pressed="true">🔗 مزامنة تلقائية: شغّالة</button>
-    <button id="sync-collapse" aria-controls="sync-player" aria-expanded="true">طيّ المشغّل</button>
-  </div>
-  <div class="sync-row" id="sync-player"><audio id="sync-audio" controls preload="metadata" aria-label="الشرح الصوتي"></audio>
-    <div class="media-buttons">
-      <button data-rate="0.75" dir="ltr">0.75×</button><button data-rate="1" dir="ltr">1×</button>
-      <button data-rate="1.25" dir="ltr">1.25×</button><button data-rate="1.5" dir="ltr">1.5×</button>
-      <button data-seek="-10">⏪ -10ث</button><button data-seek="10">⏩ +10ث</button>
+  <div class="sync-inner sync-bar">
+    <div class="sync-info">
+      <strong id="sync-unit-label" class="badge"></strong>
+      <div id="sync-caption" role="status"><span id="cue-text"></span></div>
+      <span class="badge" id="cue-page" hidden></span>
+    </div>
+    <div id="sync-player" class="sync-controls">
+      <audio id="sync-audio" controls preload="metadata" aria-label="الشرح الصوتي"></audio>
+      <div class="sync-speed-group">
+        <button data-rate="0.75" dir="ltr">0.75×</button><button data-rate="1" dir="ltr">1×</button>
+        <button data-rate="1.25" dir="ltr">1.25×</button><button data-rate="1.5" dir="ltr">1.5×</button>
+        <span class="sync-sep" aria-hidden="true"></span>
+        <button data-seek="-10"><bdi dir="ltr">-10</bdi>ث</button><button data-seek="10"><bdi dir="ltr">+10</bdi>ث</button>
+      </div>
+    </div>
+    <div class="sync-actions">
+      <button id="sync-toggle" aria-pressed="true">🔗 مزامنة: شغّالة</button>
+      <button id="sync-collapse" aria-controls="sync-player" aria-expanded="true">⌄ طيّ</button>
     </div>
   </div>
 </aside>
@@ -983,7 +1010,7 @@ function setSync(enabled) {
   syncEnabled = enabled;
   const toggle = $("#sync-toggle");
   toggle.setAttribute("aria-pressed", enabled);
-  toggle.textContent = enabled ? "🔗 مزامنة تلقائية: شغّالة" : "🔓 مزامنة متوقفة";
+  toggle.textContent = enabled ? "🔗 مزامنة: شغّالة" : "🔓 مزامنة: متوقفة";
   paintHighlights();
 }
 
@@ -1025,7 +1052,7 @@ $("#sync-collapse").onclick = () => {
   const collapsed = dock.classList.toggle("collapsed");
   $("#sync-player").hidden = collapsed;
   $("#sync-collapse").setAttribute("aria-expanded", !collapsed);
-  $("#sync-collapse").textContent = collapsed ? "توسيع المشغّل" : "طيّ المشغّل";
+  $("#sync-collapse").textContent = collapsed ? "⌃ توسيع" : "⌄ طيّ";
 };
 new ResizeObserver(() => document.documentElement.style.setProperty("--dock-height", dock.offsetHeight + "px")).observe(dock);
 dock.addEventListener("click", e => {
